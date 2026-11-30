@@ -2,7 +2,7 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import type { DatabaseConfig } from './database-config.js';
+import { tlsVerificationWarning, type DatabaseConfig } from './database-config.js';
 import { DEFAULT_PORTS, type DatabaseEngine } from './engine.js';
 
 /**
@@ -10,10 +10,14 @@ import { DEFAULT_PORTS, type DatabaseEngine } from './engine.js';
  * configuration keys as the running service. Used in `prisma.config.ts` of a system; never stored.
  *
  * The CLI's schema engine reads a trusted authority from a file, so `DATABASE_TLS_CA` is written
- * to a private temporary file (a tmpfs in the migration container). Certificates are always
- * verified: PostgreSQL with `sslaccept=strict`, SQL Server with `trustServerCertificate=false`.
+ * to a private temporary file (a tmpfs in the migration container). Certificates are verified:
+ * PostgreSQL with `sslaccept=strict`, SQL Server with `trustServerCertificate=false`, unless the
+ * installation set `DATABASE_TLS_VERIFY=false`; the CLI then prints the warning on standard error.
  */
-export function prismaCliUrl(engine: DatabaseEngine, config: DatabaseConfig): string {
+export function prismaCliUrl(engine: DatabaseEngine, config: DatabaseConfig, warn: (message: string) => void = console.warn): string {
+  const warning = tlsVerificationWarning(config);
+  if (warning) warn(warning);
+  const verify = config.DATABASE_TLS_VERIFY !== false;
   const port = config.DATABASE_PORT ?? DEFAULT_PORTS[engine];
   const caFile = config.DATABASE_TLS_CA ? writeCaFile(config.DATABASE_TLS_CA) : undefined;
 
@@ -22,7 +26,7 @@ export function prismaCliUrl(engine: DatabaseEngine, config: DatabaseConfig): st
     url.username = encodeURIComponent(config.DATABASE_USER);
     url.password = encodeURIComponent(config.DATABASE_PASSWORD);
     url.searchParams.set('sslmode', 'require');
-    url.searchParams.set('sslaccept', 'strict');
+    url.searchParams.set('sslaccept', verify ? 'strict' : 'accept_invalid_certs');
     if (caFile) url.searchParams.set('sslcert', caFile);
     return url.toString();
   }
@@ -32,7 +36,7 @@ export function prismaCliUrl(engine: DatabaseEngine, config: DatabaseConfig): st
     `user=${braced(config.DATABASE_USER)}`,
     `password=${braced(config.DATABASE_PASSWORD)}`,
     'encrypt=true',
-    'trustServerCertificate=false',
+    `trustServerCertificate=${verify ? 'false' : 'true'}`,
     ...(caFile ? [`trustServerCertificateCA=${braced(caFile)}`] : []),
   ];
   return `sqlserver://${config.DATABASE_HOST}:${port};${parameters.join(';')}`;

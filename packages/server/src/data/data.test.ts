@@ -3,8 +3,9 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 import { assertDatabaseProtection, auditProtectionSql, AuditTrail, DatabaseProtectionError } from './audit-trail.js';
+import { postgresqlDriverOptions, sqlServerDriverOptions } from './adapter.js';
 import { prismaCliUrl } from './cli-datasource.js';
-import { databaseConfigSchema } from './database-config.js';
+import { databaseConfigSchema, tlsVerificationWarning, UNVERIFIED_TLS_WARNING } from './database-config.js';
 import { databaseEngine } from './engine.js';
 
 const PEM = '-----BEGIN CERTIFICATE-----\nMIIB\n-----END CERTIFICATE-----\n';
@@ -16,10 +17,13 @@ const config = databaseConfigSchema.parse({
 });
 
 describe('database configuration', () => {
-  it('has no connection string and no way to skip certificate checks', () => {
+  it('has no connection string; certificate checks are on unless explicitly turned off', () => {
     expect(Object.keys(databaseConfigSchema.shape).sort()).toEqual([
-      'DATABASE_HOST', 'DATABASE_NAME', 'DATABASE_PASSWORD', 'DATABASE_POOL_MAX', 'DATABASE_PORT', 'DATABASE_TLS_CA', 'DATABASE_USER',
+      'DATABASE_HOST', 'DATABASE_NAME', 'DATABASE_PASSWORD', 'DATABASE_POOL_MAX', 'DATABASE_PORT', 'DATABASE_TLS_CA', 'DATABASE_TLS_VERIFY', 'DATABASE_USER',
     ]);
+    expect(config.DATABASE_TLS_VERIFY).toBe(true);
+    expect(databaseConfigSchema.parse({ ...config, DATABASE_TLS_VERIFY: 'false' }).DATABASE_TLS_VERIFY).toBe(false);
+    expect(databaseConfigSchema.safeParse({ ...config, DATABASE_TLS_VERIFY: 'maybe' }).success).toBe(false);
   });
 
   it('refuses a database name outside the convention and a CA that is not PEM', () => {
@@ -52,6 +56,42 @@ describe('CLI connection URL', () => {
     expect(url).toContain('encrypt=true;trustServerCertificate=false;');
     const caFile = /trustServerCertificateCA=\{([^}]+)\}/.exec(url)?.[1];
     expect(readFileSync(caFile!, 'utf8')).toBe(PEM);
+  });
+});
+
+describe('certificate verification (DATABASE_TLS_VERIFY)', () => {
+  const unverified = { ...config, DATABASE_TLS_VERIFY: false };
+
+  it('by default, both drivers verify the certificate and nothing is logged', () => {
+    expect(tlsVerificationWarning(config)).toBeUndefined();
+    expect(postgresqlDriverOptions(config).ssl).toEqual({ rejectUnauthorized: true });
+    expect(postgresqlDriverOptions({ ...config, DATABASE_TLS_CA: PEM }).ssl).toEqual({ rejectUnauthorized: true, ca: [PEM] });
+    expect(sqlServerDriverOptions(config).options).toEqual({ encrypt: true, trustServerCertificate: false });
+  });
+
+  it('turned off: still encrypted, any certificate accepted, and a warning to log', () => {
+    expect(tlsVerificationWarning(unverified)).toBe(UNVERIFIED_TLS_WARNING);
+    expect(postgresqlDriverOptions(unverified).ssl).toEqual({ rejectUnauthorized: false });
+    expect(sqlServerDriverOptions(unverified).options).toEqual({ encrypt: true, trustServerCertificate: true });
+  });
+
+  it('refuses no verification together with an authority to trust', () => {
+    const both = { ...unverified, DATABASE_TLS_CA: PEM };
+    expect(() => tlsVerificationWarning(both)).toThrow('cannot be combined');
+    expect(() => sqlServerDriverOptions(both)).toThrow('cannot be combined');
+    expect(() => prismaCliUrl('sqlserver', both, () => undefined)).toThrow('cannot be combined');
+  });
+
+  it('CLI: the URL relaxes only the certificate check, and the warning goes to standard error', () => {
+    const warnings: string[] = [];
+    const sqlserver = prismaCliUrl('sqlserver', unverified, (message) => warnings.push(message));
+    expect(sqlserver).toContain('encrypt=true;trustServerCertificate=true');
+    const postgresql = new URL(prismaCliUrl('postgresql', unverified, (message) => warnings.push(message)));
+    expect(postgresql.searchParams.get('sslmode')).toBe('require');
+    expect(postgresql.searchParams.get('sslaccept')).toBe('accept_invalid_certs');
+    expect(warnings).toEqual([UNVERIFIED_TLS_WARNING, UNVERIFIED_TLS_WARNING]);
+    expect(prismaCliUrl('sqlserver', config, () => warnings.push('unexpected'))).toContain('trustServerCertificate=false');
+    expect(warnings).toHaveLength(2);
   });
 });
 
