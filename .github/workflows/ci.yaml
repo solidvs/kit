@@ -86,3 +86,64 @@ jobs:
           # SQL Server Developer edition, for tests only: the repository owner accepts its licence.
           LAB_MSSQL_ACCEPT_EULA: 'Y'
         run: pnpm --filter @solidvs/server test:lab:data
+
+  # The identity provider as the platform runs it (ADR-0009, ADR-0007, ADR-0016): one image per
+  # database engine, tested end to end against that engine, scanned, and published by digest from
+  # main. Installations build their realms on top of it (images/identity/README.md).
+  identity-image:
+    runs-on: ubuntu-latest
+    needs: check
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [postgresql, sqlserver]
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/${{ github.repository_owner }}/identity
+      TAG: ${{ github.sha }}-${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - name: Build the login theme and the Keycloak extensions the image carries
+        run: |
+          pnpm --filter @solidvs/keycloak-theme build
+          pnpm --filter @solidvs/keycloak-extensions build
+      - name: Build the image for ${{ matrix.engine }}
+        run: |
+          docker build -f images/identity/Dockerfile --build-arg "DATABASE_ENGINE=${{ matrix.engine }}" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
+            -t "$IMAGE:$TAG" .
+      - name: End to end, the way the platform runs it
+        env:
+          # SQL Server Developer edition, for tests only: the repository owner accepts its licence.
+          LAB_MSSQL_ACCEPT_EULA: 'Y'
+        run: images/identity/test/e2e.sh "$IMAGE:$TAG" "${{ matrix.engine }}"
+      - name: Vulnerability scan (fixable high and critical fail the build)
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+            ghcr.io/aquasecurity/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb \
+            image --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed --no-progress "$IMAGE:$TAG"
+      - name: Publish by digest
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$GITHUB_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE:$TAG"
+          digest="$(docker inspect --format '{{index .RepoDigests 0}}' "$IMAGE:$TAG")"
+          {
+            echo "### Identity image published (${{ matrix.engine }})"
+            echo
+            echo "- \`$digest\`"
+            echo
+            echo "Installations build their realms FROM this digest (images/identity/README.md)."
+          } >> "$GITHUB_STEP_SUMMARY"
