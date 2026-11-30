@@ -16,10 +16,10 @@ ghcr.io/solidvs/identity:<commit>-sqlserver
 
 | Piece | Why |
 |---|---|
-| Keycloak 26.8.1, built (`kc.sh build`) for one engine, health on, single-node cache | A read-only container cannot rebuild Keycloak at start-up, and the engine is a build option in Keycloak |
+| Keycloak 26.8.2, built (`kc.sh build`) for one engine, health on, single-node cache | A read-only container cannot rebuild Keycloak at start-up, and the engine is a build option in Keycloak |
 | The login theme `platform` and the extensions jar of this repository | ADR-0011, ADR-0018 |
 | `bin/identity`, the entry point | Reads the platform's JSON file into Keycloak's environment; runs the modes below |
-| keycloak-config-cli 6.6.0 (the release built for Keycloak 26.8.1) | Realm as code: applies `/opt/solidvs/realms/*` on every start, changing only what the files declare |
+| keycloak-config-cli 6.6.0 (built for Keycloak 26.8.1; compatible with 26.8.x) | Realm as code: applies `/opt/solidvs/realms/*` on every start, changing only what the files declare |
 
 ## Modes
 
