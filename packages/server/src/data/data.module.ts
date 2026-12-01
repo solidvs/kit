@@ -1,9 +1,9 @@
-import { Inject, Module, type DynamicModule, type OnApplicationShutdown } from '@nestjs/common';
+import { Inject, Logger, Module, type DynamicModule, type OnApplicationShutdown } from '@nestjs/common';
 import type { SqlDriverAdapterFactory } from '@prisma/driver-adapter-utils';
 
 import { createDriverAdapter } from './adapter.js';
 import { assertDatabaseProtection, AuditTrail, type PlatformDatabaseClient } from './audit-trail.js';
-import type { DatabaseConfig } from './database-config.js';
+import { tlsVerificationWarning, type DatabaseConfig } from './database-config.js';
 import { databaseEngine, type DatabaseEngine } from './engine.js';
 
 /** Injection token of the system's Prisma client. Inject it in infrastructure code only. */
@@ -28,7 +28,8 @@ class DatabaseLifecycle implements OnApplicationShutdown {
 /**
  * The system's database (ADR-0016): the Prisma client over an encrypted, verified connection with
  * the application login, and the audit trail. At start it connects and checks the protection of
- * the database; on any doubt the system does not start.
+ * the database; on any doubt the system does not start. An unverified certificate
+ * (`DATABASE_TLS_VERIFY=false`) is logged as a warning at every start.
  */
 @Module({})
 export class DataModule {
@@ -41,6 +42,8 @@ export class DataModule {
         {
           provide: DATABASE_CLIENT,
           useFactory: async (): Promise<C> => {
+            const warning = tlsVerificationWarning(options.config);
+            if (warning) new Logger('DataModule').warn(warning);
             const client = options.createClient(await createDriverAdapter(engine, options.config));
             await client.$connect();
             try {

@@ -49,3 +49,7 @@ Notes:
 - On SQL Server, the migration login can still `TRUNCATE audit_event` (it has `ALTER` on the
   schema). It is used only by the deploy step, for reviewed migrations.
 - Removing a system's database is a manual, reviewed operation; there is no script for it.
+- A server without a verifiable certificate (SQL Server's self-signed fallback): give it one and
+  put its authority in `DATABASE_TLS_CA`. Until then, an installation may record the decision to
+  connect without verifying and set `DATABASE_TLS_VERIFY=false` in the environment; the connection
+  stays encrypted, but the server is not authenticated, and every start logs a warning.

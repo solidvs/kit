@@ -82,7 +82,7 @@ await auditTrail.record({ actor: session.user.username, action: 'order.cancelled
 
 | Piece | What it does |
 |---|---|
-| `DataModule.forRoot` | Prisma client over the engine's driver adapter, TLS always on with the certificate always verified (`DATABASE_TLS_CA` adds an internal authority). At start, refuses a database whose `audit_event` is not insert-only, or a login with DDL rights |
+| `DataModule.forRoot` | Prisma client over the engine's driver adapter, TLS always on with the certificate verified (`DATABASE_TLS_CA` adds an internal authority; only an explicit `DATABASE_TLS_VERIFY=false` turns the check off, with a warning at every start). At start, refuses a database whose `audit_event` is not insert-only, or a login with DDL rights |
 | `AuditTrail` | Writes business audit events to `audit_event` (A.8.15). Copy `AUDIT_EVENT_MODEL` into the system's schema |
 | `@solidvs/server/data` | The same pieces without NestJS: `prismaCliUrl` and `loadConfig` for `prisma.config.ts` |
 | `@solidvs/server/testing` | `TestDataModule` and `RecordingAuditTrail` for HTTP tests without a database |
@@ -93,8 +93,15 @@ await auditTrail.record({ actor: session.user.username, action: 'order.cancelled
 | [`database/`](packages/server/database) | The provisioning procedure administrators run on the real servers: database and two logins per system and environment |
 
 Configuration keys: `DATABASE_HOST`, `DATABASE_NAME`, `DATABASE_USER`, `DATABASE_PASSWORD`, and
-optionally `DATABASE_PORT` (5432 or 1433), `DATABASE_TLS_CA` (PEM), `DATABASE_POOL_MAX` (10).
-There is no connection string and no setting that skips certificate checks.
+optionally `DATABASE_PORT` (5432 or 1433), `DATABASE_TLS_CA` (PEM), `DATABASE_POOL_MAX` (10) and
+`DATABASE_TLS_VERIFY` (`true`). There is no connection string.
+
+`DATABASE_TLS_VERIFY=false` keeps the connection encrypted but accepts any server certificate, so
+anyone on the network path can impersonate the database server. It exists for one case: a server
+with no verifiable certificate (SQL Server's self-signed fallback, which changes at every restart)
+that the installation has decided, on record, to use as it is. The running service logs a warning
+at every start and the migration step prints it; combining it with `DATABASE_TLS_CA` is refused.
+The fix is a certificate for the server and its authority in `DATABASE_TLS_CA`.
 
 ## Administered definitions
 
