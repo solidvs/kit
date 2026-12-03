@@ -97,6 +97,19 @@
 .ui-topnav__logo-icon {
   display: flex;
 }
+/* System identity: its mark and its name (ADR-0010). */
+.ui-topnav__logo-full {
+  min-width: 0;
+  align-items: center;
+  gap: var(--ui-space-6);
+}
+.ui-topnav__system-name {
+  overflow: hidden;
+  color: var(--ui-text);
+  font: var(--ui-font-heading-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .ui-topnav__logo-icon,
 .ui-shell[data-layout='narrow'] .ui-topnav__logo-full {
   display: none;

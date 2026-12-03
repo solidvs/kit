@@ -5,7 +5,7 @@ The two packages every system of the standard stack is built on.
 | Package | What it gives a system | Decision |
 |---|---|---|
 | [`@solidvs/server`](packages/server) | Configuration from the platform file, sign-in through the organization's OpenID Connect provider (Keycloak federated to Active Directory), server-side sessions, the access rule, CSRF protection, roles, rate limiting, security headers, structured logs and the health endpoint, for NestJS. The data layer: Prisma on PostgreSQL or SQL Server, the insert-only audit trail, the `solidvs-data` command (schema per engine, migrations, laboratory database) and the database provisioning procedure | ADR-0009, ADR-0016 |
-| [`@solidvs/ui`](packages/ui) | Platform components on Base UI and dnd-kit: tokens (light by default), fonts, icons, application shell (top nav, side nav with "Projetos"), project page and board. Fidelity checked by the screenshot gallery in [`packages/gallery`](packages/gallery) | ADR-0011 |
+| [`@solidvs/ui`](packages/ui) | Platform components on Base UI and dnd-kit: tokens (light by default), fonts, icons, project marks, application shell (top nav with the system's name and mark, side nav with "Projetos"), project page and board. Fidelity checked by the screenshot gallery in [`packages/gallery`](packages/gallery) | ADR-0011 |
 | [`keycloak-theme`](packages/keycloak-theme) | Login theme of the identity provider in the platform design system (tokens, text field and button of `@solidvs/ui`, Inter). System name and logo come from the client (Name, Logo URL); the password link from the realm text `platformForgotPasswordUrl`. The second-factor page carries "Confiar neste dispositivo" and the warning that IT never asks for the code. Built into `dist/platform`, mounted by the identity laboratory | ADR-0011, ADR-0018 |
 | [`keycloak-extensions`](packages/keycloak-extensions) | Keycloak extensions in Java, built in a container (Docker only): the condition "second factor needed" (every sign-in, never, or only on a device not remembered, by realm policy), the step that remembers a device after the second factor, and the listener that forgets a person's devices when the password changes. A remembered device is a credential of the person, stored as a hash, rotated at each use; a reused old secret forgets every device. Built into `dist/solidvs-keycloak-extensions.jar` | ADR-0018 |
 
@@ -120,6 +120,8 @@ read with the same schema. A new kind is a reviewed change here, with its test i
 ```tsx
 <PlatformProvider>
   <AppShell
+    systemName={system.name}      // catalog metadata.name
+    systemIcon={system.icon}      // catalog spec.icon; missing shows the unassigned mark
     userName={me.user.name}
     sideNav={
       <>
@@ -132,6 +134,14 @@ read with the same schema. A new kind is a reviewed change here, with its test i
   </AppShell>
 </PlatformProvider>
 ```
+
+The system's identity in the top nav is its name and its project mark (ADR-0010): a glyph and a color
+chosen by IT in the IT portal and stored in the manifest's `spec.icon`; until one is chosen, every
+system shows the same unassigned mark, a gray sphere of dots. The favicon is the same mark, rendered
+at build time with `renderProjectMarkSvg` from `@solidvs/ui/project-mark` (no React, loadable by Node). The
+glyph data in `src/project-mark/library.ts` is generated from the governance repository's
+`design-system/project-icons/library.json` by `scripts/generate-project-marks.ts` (`--check` fails
+when it is stale).
 
 The consuming Vite application needs no build plugin: the package ships plain JavaScript and CSS.
 Its build must publish a `THIRD-PARTY-NOTICES` file with the licenses of the bundled packages and
