@@ -27,12 +27,19 @@ import {
   ThemeIcon,
 } from '../icons';
 import { DropdownItemRadio, DropdownItemRadioGroup, DropdownMenu, type DropdownTriggerProps } from '../menu/DropdownMenu';
+import { ProjectMark } from '../project-mark/ProjectMark';
 import { useColorMode, type ColorMode } from '../theme/PlatformProvider';
 import { Tooltip, TooltipGroup } from '../tooltip/Tooltip';
-import { PlatformIcon, PlatformLogo } from './PlatformLogo';
 import './app-shell.css';
 
 export type AppShellProps = {
+  /** The system's name as people know it, shown at the start of the top nav (catalog `metadata.name`). */
+  systemName: string;
+  /**
+   * The system's icon: `spec.icon` of its manifest, as read. Missing or invalid shows the unassigned
+   * mark (a gray globe) until IT chooses one in the IT portal.
+   */
+  systemIcon?: unknown;
   /** Side nav content, composed from `SideNavMenu`, `ProjectsMenuItem` and `NavMenuItem`. */
   sideNav: ReactNode;
   /** Optional fixed bottom of the side nav. */
@@ -83,6 +90,8 @@ function isEditable(target: EventTarget | null): boolean {
  * (button or Ctrl+[) and the main area. Below 1024 px the side nav opens over the content.
  */
 export function AppShell({
+  systemName,
+  systemIcon,
   sideNav,
   sideNavFooter,
   homeHref = '/',
@@ -210,13 +219,14 @@ export function AppShell({
             <Tooltip content="Trocar de aplicação">
               <IconButton icon={AppSwitcherIcon} label="Trocar de aplicação" appearance="subtle" />
             </Tooltip>
-            <a className="ui-topnav__logo" href={homeHref} aria-label="Plataforma — início">
+            <a className="ui-topnav__logo" href={homeHref} aria-label={`${systemName} — início`}>
               <span className="ui-topnav__logo-inner">
                 <span className="ui-topnav__logo-full">
-                  <PlatformLogo />
+                  <ProjectMark icon={systemIcon} size="small" />
+                  <span className="ui-topnav__system-name">{systemName}</span>
                 </span>
                 <span className="ui-topnav__logo-icon">
-                  <PlatformIcon />
+                  <ProjectMark icon={systemIcon} size="small" />
                 </span>
               </span>
             </a>

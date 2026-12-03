@@ -30,6 +30,16 @@ export { Tabs, TabList, Tab, TabPanel, type TabsProps, type TabListProps, type T
 export { Breadcrumbs, BreadcrumbsItem, type BreadcrumbsProps, type BreadcrumbsItemProps } from './breadcrumbs/Breadcrumbs';
 export { Textfield, type TextfieldProps } from './textfield/Textfield';
 export { AppShell, type AppShellProps } from './shell/AppShell';
+export { ProjectMark, type ProjectMarkProps, type ProjectMarkSize } from './project-mark/ProjectMark';
+export {
+  PROJECT_MARK_COLORS,
+  PROJECT_MARK_GLYPHS,
+  renderProjectMarkSvg,
+  resolveProjectMark,
+  type ProjectMarkColor,
+  type ProjectMarkGlyph,
+  type ProjectMarkSpec,
+} from './project-mark/model';
 export {
   NavMenuItem,
   ProjectsMenuItem,

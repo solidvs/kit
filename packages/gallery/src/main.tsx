@@ -10,6 +10,9 @@ import {
   Inline,
   Lozenge,
   PlatformProvider,
+  PROJECT_MARK_COLORS,
+  PROJECT_MARK_GLYPHS,
+  ProjectMark,
   ProjectPage,
   ProjectsMenuItem,
   SideNavMenu,
@@ -80,6 +83,8 @@ function ProjectDemo() {
 function Shell({ children }: { children: ReactNode }) {
   return (
     <AppShell
+      systemName="Portal de exemplo"
+      systemIcon={{ glyph: 'clasp', color: 'green' }}
       userName="Ana Souza"
       notificationCount={3}
       onCreate={noop}
@@ -161,7 +166,7 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 // Deprecated aliases (same glyph as their new name) are left out so each glyph shows once.
 const DEPRECATED_ICONS = new Set(['ProjectIcon', 'RepositoryIcon']);
 const ICONS = Object.entries(UI)
-  .filter(([name]) => name.endsWith('Icon') && name !== 'PlatformIcon' && !DEPRECATED_ICONS.has(name))
+  .filter(([name]) => name.endsWith('Icon') && !DEPRECATED_ICONS.has(name))
   .sort(([a], [b]) => a.localeCompare(b)) as [string, ComponentType<IconProps>][];
 
 const SECTIONS: Record<string, () => ReactNode> = {
@@ -366,6 +371,37 @@ const SECTIONS: Record<string, () => ReactNode> = {
             </Text>
           </Stack>
         ))}
+      </Inline>
+    </Grid>
+  ),
+  'project-marks': () => (
+    <Grid>
+      <Inline space="space.16" shouldWrap>
+        <Stack space="space.4" alignInline="center">
+          <Inline space="space.8" alignBlock="center">
+            <ProjectMark size="large" />
+            <ProjectMark size="small" />
+            <ProjectMark size="xsmall" />
+          </Inline>
+          <Text size="small" color="text.faint">
+            sem ícone
+          </Text>
+        </Stack>
+        {PROJECT_MARK_GLYPHS.map((glyph, index) => {
+          const color = PROJECT_MARK_COLORS[index % PROJECT_MARK_COLORS.length]!;
+          return (
+            <Stack key={glyph} space="space.4" alignInline="center">
+              <Inline space="space.8" alignBlock="center">
+                <ProjectMark icon={{ glyph, color }} size="large" />
+                <ProjectMark icon={{ glyph, color }} size="small" />
+                <ProjectMark icon={{ glyph, color }} size="xsmall" />
+              </Inline>
+              <Text size="small" color="text.faint">
+                {glyph}
+              </Text>
+            </Stack>
+          );
+        })}
       </Inline>
     </Grid>
   ),

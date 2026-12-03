@@ -1,6 +1,6 @@
 {
   "name": "@solidvs/ui",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "User interface of the standard stack: platform components on Base UI and dnd-kit, the platform tokens, fonts, icons, application shell, project page and board (ADR-0011).",
   "type": "module",
   "license": "Apache-2.0",
@@ -16,6 +16,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./project-mark": {
+      "types": "./dist/project-mark/model.d.ts",
+      "default": "./dist/project-mark/model.js"
     }
   },
   "files": [
@@ -27,7 +31,7 @@
     "**/*.css"
   ],
   "scripts": {
-    "build": "rm -rf dist && babel src --out-dir dist --extensions .ts,.tsx --ignore \"src/**/*.d.ts\" --copy-files --no-copy-ignored && tsc -p tsconfig.build.json",
+    "build": "rm -rf dist && babel src --out-dir dist --extensions .ts,.tsx --ignore \"src/**/*.d.ts\",\"src/**/*.test.ts\",\"src/**/*.test.tsx\" --copy-files --no-copy-ignored && tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run --passWithNoTests"
   },
