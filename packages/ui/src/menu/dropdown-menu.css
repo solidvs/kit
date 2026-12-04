@@ -1,5 +1,6 @@
 .ui-dropdown__positioner {
-  z-index: 400;
+  /* Above a modal dialog (510), so a menu opened inside one shows in front of it. */
+  z-index: 520;
 }
 
 .ui-dropdown {

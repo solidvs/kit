@@ -1,0 +1,84 @@
+/* The area sits on the gray page surface; content on it is cards and columns, items open in front. */
+.ui-area-page {
+  display: flex;
+  box-sizing: border-box;
+  min-height: 100%;
+  flex-direction: column;
+  background-color: var(--ui-bg-accent-gray-faint);
+}
+
+.ui-area-page__header {
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  row-gap: var(--ui-space-8);
+  padding: var(--ui-space-16) var(--ui-space-24) 0;
+}
+
+.ui-area-page__title-row {
+  display: flex;
+  min-block-size: 32px;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--ui-space-16);
+}
+
+.ui-area-page__title {
+  display: flex;
+  min-inline-size: 0;
+  align-items: center;
+  column-gap: var(--ui-space-8);
+}
+
+.ui-area-page__icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.ui-area-page__actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  column-gap: var(--ui-space-8);
+}
+
+/* Route tabs reuse the tab styles; as links they keep the tab color and lose the underline of a link. */
+.ui-area-page__tab {
+  display: flex;
+  align-items: center;
+  column-gap: var(--ui-space-4);
+  text-decoration: none;
+}
+.ui-area-page__tab:hover,
+.ui-area-page__tab:active,
+.ui-area-page__tab:visited {
+  text-decoration: none;
+}
+.ui-area-page__tab:not([data-active]):hover,
+.ui-area-page__tab:not([data-active]):visited {
+  color: var(--ui-text-muted);
+}
+
+.ui-area-page__body {
+  display: flex;
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  flex-direction: column;
+  row-gap: var(--ui-space-16);
+  padding: var(--ui-space-16) var(--ui-space-24) var(--ui-space-24);
+}
+
+/* On a phone the page keeps a 16 px gutter. */
+@media (max-width: 640px) {
+  .ui-area-page__header {
+    padding: var(--ui-space-16) var(--ui-space-16) 0;
+  }
+  .ui-area-page__body {
+    padding: var(--ui-space-16);
+  }
+  .ui-area-page__title-row {
+    flex-wrap: wrap;
+    row-gap: var(--ui-space-8);
+  }
+}

@@ -1,6 +1,7 @@
 import * as UI from '@solidvs/ui';
 import {
   AppShell,
+  AreaPage,
   Avatar,
   Board,
   Box,
@@ -9,6 +10,7 @@ import {
   IconButton,
   Inline,
   Lozenge,
+  Modal,
   PlatformProvider,
   PROJECT_MARK_COLORS,
   PROJECT_MARK_GLYPHS,
@@ -80,7 +82,7 @@ function ProjectDemo() {
   );
 }
 
-function Shell({ children }: { children: ReactNode }) {
+function Shell({ children, sideNav }: { children: ReactNode; sideNav?: ReactNode }) {
   return (
     <AppShell
       systemName="Portal de exemplo"
@@ -90,7 +92,7 @@ function Shell({ children }: { children: ReactNode }) {
       onCreate={noop}
       showSettings
       sideNav={
-        <>
+        sideNav ?? <>
           <SideNavMenu
             selectedId="home"
             sections={[
@@ -142,6 +144,116 @@ function Shell({ children }: { children: ReactNode }) {
   );
 }
 
+
+/* A system organized by resource: each resource groups its areas; the area's views are tabs. */
+function AreaNav() {
+  return (
+    <SideNavMenu
+      selectedId="agenda-mine"
+      sections={[
+        { id: 'main', items: [{ id: 'home', label: 'Início', href: '#home', icon: UI.HomeIcon }] },
+        {
+          id: 'resources',
+          heading: 'Recursos',
+          items: [
+            {
+              id: 'agenda',
+              label: 'Agenda',
+              href: '#agenda',
+              icon: UI.CalendarIcon,
+              children: [
+                { id: 'agenda-mine', label: 'Minha agenda', href: '#agenda' },
+                { id: 'agenda-team', label: 'Equipe', href: '#agenda-equipe' },
+                { id: 'agenda-types', label: 'Tipos de atividade', href: '#agenda-tipos', after: <Lozenge>Gestão</Lozenge> },
+              ],
+            },
+            {
+              id: 'structure',
+              label: 'Estrutura',
+              href: '#estrutura',
+              icon: UI.MindMapIcon,
+              children: [{ id: 'structure-tree', label: 'Hierarquia', href: '#estrutura' }],
+            },
+          ],
+        },
+      ]}
+    />
+  );
+}
+
+const DAYS = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta'];
+const ACTIVITIES: Record<string, string[]> = { Segunda: ['Visita · Mercado Central', 'Ligação · Padaria Sol'], Quarta: ['Reunião de equipe'], Sexta: ['Visita · Atacado Norte'] };
+
+function AreaDemo({ withModal = false }: { withModal?: boolean }) {
+  const [isOpen, setOpen] = useState(withModal);
+  return (
+    <Shell sideNav={<AreaNav />}>
+      <AreaPage
+        breadcrumbs={[{ label: 'Agenda', href: '#agenda' }]}
+        title="Minha agenda"
+        actions={
+          <Button appearance="primary" iconBefore={UI.AddIcon}>
+            Nova atividade
+          </Button>
+        }
+        tabs={[
+          { id: 'calendar', label: 'Calendário', href: '#agenda', icon: UI.CalendarIcon },
+          { id: 'list', label: 'Lista', href: '#agenda-lista', icon: UI.ListBulletedIcon },
+        ]}
+        selectedTabId="calendar"
+      >
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, minmax(0, 1fr))', gap: token('space.8') }}>
+          {DAYS.map((day) => (
+            <div key={day} style={{ background: 'var(--ui-bg-accent-gray-light)', borderRadius: 'var(--ui-radius-12)', padding: token('space.8'), minHeight: 320 }}>
+              <Box paddingBlock="space.4" paddingInline="space.4">
+                <Heading size="xxsmall" as="h2">
+                  {day}
+                </Heading>
+              </Box>
+              <Stack space="space.4">
+                {(ACTIVITIES[day] ?? []).map((activity) => (
+                  <button
+                    key={activity}
+                    type="button"
+                    onClick={() => setOpen(true)}
+                    style={{ textAlign: 'start', font: 'inherit', color: 'inherit', border: 0, cursor: 'pointer', background: 'var(--ui-surface-raised)', boxShadow: 'var(--ui-shadow-raised)', borderRadius: 'var(--ui-radius-8)', padding: token('space.12') }}
+                  >
+                    <Text>{activity}</Text>
+                  </button>
+                ))}
+              </Stack>
+            </div>
+          ))}
+        </div>
+      </AreaPage>
+      <Modal
+        isOpen={isOpen}
+        onClose={() => setOpen(false)}
+        title="Visita · Mercado Central"
+        header={<Text color="text.muted">Agenda / Atividade</Text>}
+        actions={<IconButton icon={UI.ShowMoreHorizontalIcon} label="Mais ações" appearance="subtle" />}
+        footer={
+          <>
+            <Button appearance="subtle" onClick={() => setOpen(false)}>
+              Cancelar
+            </Button>
+            <Button appearance="primary">Concluir</Button>
+          </>
+        }
+        width="large"
+      >
+        <Stack space="space.12">
+          <Inline space="space.8" alignBlock="center">
+            <Lozenge appearance="inprogress">Agendada</Lozenge>
+            <Text color="text.muted">Segunda, 9h às 10h</Text>
+          </Inline>
+          <Text>Apresentar a linha nova e conferir o estoque do ponto de venda.</Text>
+        </Stack>
+      </Modal>
+    </Shell>
+  );
+}
+
 function Grid({ children }: { children: ReactNode }) {
   return (
     <Box padding="space.24" style={{ backgroundColor: token('surface') }}>
@@ -170,6 +282,8 @@ const ICONS = Object.entries(UI)
   .sort(([a], [b]) => a.localeCompare(b)) as [string, ComponentType<IconProps>][];
 
 const SECTIONS: Record<string, () => ReactNode> = {
+  area: () => <AreaDemo />,
+  'area-modal': () => <AreaDemo withModal />,
   shell: () => (
     <Shell>
       <ProjectDemo />

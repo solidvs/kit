@@ -42,6 +42,7 @@ export {
 } from './project-mark/model';
 export {
   NavMenuItem,
+  navItemContains,
   ProjectsMenuItem,
   SideNavMenu,
   type Navigate,
@@ -51,6 +52,8 @@ export {
   type ProjectsMenuItemProps,
 } from './shell/side-nav';
 export { ProjectPage, type ProjectPageProps, type ProjectView } from './page/ProjectPage';
+export { AreaPage, type AreaBreadcrumb, type AreaPageProps, type AreaTab } from './page/AreaPage';
+export { Modal, type ModalProps, type ModalWidth } from './modal/Modal';
 export { Board, type BoardProps } from './board/Board';
 export { moveCard, type CardMove } from './board/move-card';
 export type { BoardCardData, BoardColumnData, Priority, WorkType } from './board/types';

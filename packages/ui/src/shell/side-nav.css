@@ -168,3 +168,52 @@
 .ui-nav-expandable__panel[data-ending-style] {
   height: 0;
 }
+
+/*
+ * Resource row: the label is a link to the resource's home; the icon slot is a separate button that
+ * opens and closes the areas. On hover the icon gives way to the chevron, as in an expandable row.
+ */
+.ui-nav-row__toggle {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: end;
+  width: 24px;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ui-radius-4);
+  background-color: transparent;
+  color: var(--ui-text-muted);
+  cursor: pointer;
+}
+.ui-nav-row__toggle:hover {
+  background-color: var(--ui-surface-hover);
+}
+.ui-nav-row__toggle:active {
+  background-color: var(--ui-surface-active);
+}
+.ui-nav-row__toggle:focus-visible {
+  outline: var(--ui-border-width-focus) solid var(--ui-border-focused);
+  outline-offset: 0;
+}
+.ui-nav-row--resource:hover .ui-nav-row__toggle[data-panel-open] .ui-nav-row__chevron--open,
+.ui-nav-row--resource:hover .ui-nav-row__toggle:not([data-panel-open]) .ui-nav-row__chevron--closed,
+.ui-nav-row__toggle:focus-visible[data-panel-open] .ui-nav-row__chevron--open,
+.ui-nav-row__toggle:focus-visible:not([data-panel-open]) .ui-nav-row__chevron--closed {
+  display: flex;
+}
+.ui-nav-row__toggle:focus-visible .ui-nav-row__icon {
+  display: none;
+}
+
+/* The resource that holds the current page reads in the full text color. */
+.ui-nav-row--current .ui-nav-row__main,
+.ui-nav-row--current .ui-nav-row__toggle {
+  color: var(--ui-text);
+}

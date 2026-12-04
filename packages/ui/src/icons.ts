@@ -17,6 +17,7 @@ export const ChartBarIcon = /* @__PURE__ */ createIcon('ChartBar', 'ChartBarIcon
 export const ChevronDownIcon = /* @__PURE__ */ createIcon('ChevronDown', 'ChevronDownIcon');
 export const ChevronRightIcon = /* @__PURE__ */ createIcon('ChevronRight', 'ChevronRightIcon');
 export const CodeFolderIcon = /* @__PURE__ */ createIcon('CodeFolder', 'CodeFolderIcon');
+export const CloseIcon = /* @__PURE__ */ createIcon('Close', 'CloseIcon');
 export const ClockIcon = /* @__PURE__ */ createIcon('Clock', 'ClockIcon');
 export const DashboardIcon = /* @__PURE__ */ createIcon('Dashboard', 'DashboardIcon');
 export const DecisionIcon = /* @__PURE__ */ createIcon('Decision', 'DecisionIcon');
