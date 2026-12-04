@@ -137,7 +137,7 @@ read with the same schema. A new kind is a reviewed change here, with its test i
 
 The system's identity in the top nav is its name and its project mark (ADR-0010): a glyph and a color
 chosen by IT in the IT portal and stored in the manifest's `spec.icon`; until one is chosen, every
-system shows the same unassigned mark, a gray sphere of dots. The favicon is the same mark, rendered
+system shows the same unassigned mark, an empty dashed frame. The favicon is the same mark, rendered
 at build time with `renderProjectMarkSvg` from `@solidvs/ui/project-mark` (no React, loadable by Node). The
 glyph data in `src/project-mark/library.ts` is generated from the governance repository's
 `design-system/project-icons/library.json` by `scripts/generate-project-marks.ts` (`--check` fails

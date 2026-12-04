@@ -1,12 +1,12 @@
 /**
  * Project marks: the identity icon of each system (ADR-0010 of the governance repository, amended
- * 2026-12-03). No React and no DOM, so the same functions run in the browser (`ProjectMark`), in a
+ * twice on 2026-12-03). No React and no DOM, so the same functions run in the browser (`ProjectMark`), in a
  * system's build (its favicon, through `@solidvs/ui/project-mark`) and on the server.
  *
  * A system's icon is chosen by IT in the IT portal and stored in its manifest, `spec.icon` of
  * `catalog-info.yaml`: a glyph and a color. Nothing is assigned automatically. A system without a
- * valid icon shows the unassigned mark (a sphere of dots on neutral grays), the same for every such
- * system.
+ * valid icon shows the unassigned mark (an empty dashed frame on the faintest gray), the same for
+ * every such system.
  */
 // With its extension: this module is also loaded by Node at build time (`@solidvs/ui/project-mark`).
 import { MARK_CANVAS, MARK_COLORS, MARK_GLYPHS, MARK_RADIUS, UNASSIGNED_MARK } from './library.js';
