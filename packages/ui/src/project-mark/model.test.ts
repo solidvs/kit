@@ -19,10 +19,16 @@ describe('project marks', () => {
     expect(PROJECT_MARK_GLYPHS).toContain('clasp');
   });
 
-  it('draws the unassigned mark in grays on its own tile', () => {
-    const body = renderProjectMarkBody(null);
+  it('has the sphere in gray, the IT portal mark (amendment 2)', () => {
+    const body = renderProjectMarkBody({ glyph: 'sphere', color: 'gray' });
     expect(body).toMatch(/^<rect width="24" height="24" rx="6" fill="#DDDEE1"\/>/);
     expect(body).toContain('fill="#6B6E76"');
+  });
+
+  it('draws the unassigned mark, an empty dashed frame, lighter than any mark of the palette', () => {
+    const body = renderProjectMarkBody(null);
+    expect(body).toMatch(/^<rect width="24" height="24" rx="6" fill="#F0F1F2"\/>/);
+    expect(body).toContain('fill="#7D818A"');
     expect(body).not.toContain('stroke');
   });
 

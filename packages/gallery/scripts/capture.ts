@@ -84,6 +84,22 @@ const SHOTS: Shot[] = [
     section: 'shell',
     act: (page) => page.getByRole('tab', { name: 'Lista' }).hover(),
   },
+  { name: 'area', section: 'area' },
+  {
+    name: 'area-modal',
+    section: 'area-modal',
+    act: (page) => page.getByRole('dialog').waitFor(),
+  },
+  {
+    name: 'area-tab-hover',
+    section: 'area',
+    act: (page) => page.getByRole('link', { name: 'Lista' }).hover(),
+  },
+  {
+    name: 'area-resource-hover',
+    section: 'area',
+    act: (page) => page.getByRole('link', { name: 'Estrutura', exact: true }).hover(),
+  },
   {
     name: 'search-focus',
     section: 'shell',

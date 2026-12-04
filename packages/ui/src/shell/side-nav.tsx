@@ -1,5 +1,5 @@
 import { Collapsible } from '@base-ui/react/collapsible';
-import { useId, type ComponentType, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useId, useState, type ComponentType, type ReactNode } from 'react';
 
 import { Avatar } from '../avatar/Avatar';
 import { IconButton } from '../button/Button';
@@ -12,20 +12,12 @@ import {
   CodeFolderIcon,
   ShowMoreHorizontalIcon,
 } from '../icons';
+import { linkHandler, type Navigate } from './navigate';
+import { navItemContains } from './nav-tree';
 import './side-nav.css';
 
-/** Client-side navigation hook: receives the href; when absent, links navigate normally. */
-export type Navigate = (href: string) => void;
-
-function linkHandler(href: string, navigate: Navigate | undefined) {
-  if (!navigate) return undefined;
-  return (event: MouseEvent<HTMLAnchorElement>) => {
-    // Let the browser handle new-tab and new-window clicks.
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    navigate(href);
-  };
-}
+export type { Navigate } from './navigate';
+export { navItemContains } from './nav-tree';
 
 export type NavItem = {
   id: string;
@@ -34,8 +26,16 @@ export type NavItem = {
   icon?: ComponentType<IconProps>;
   /** Avatar or other element shown before the label instead of an icon. */
   before?: ReactNode;
+  /** Small element at the end of the row, such as a lozenge marking an area for managers. */
+  after?: ReactNode;
+  /**
+   * The resource's areas. The row becomes expandable; its label links to `href`, the resource's home
+   * (by convention its first area), and the icon slot shows a chevron that only opens and closes the
+   * group. The group starts open when it holds the selected item and opens when the selection moves in.
+   */
   children?: NavItem[];
 };
+
 
 export type NavSection = {
   id: string;
@@ -107,6 +107,65 @@ function ExpandableRow({ label, before, actions, children }: { label: string; be
   );
 }
 
+/**
+ * A resource in the side nav: its label links to the resource's home, its chevron opens and closes its
+ * areas. Unlike `ExpandableRow`, the open state follows the page: the group holding the selected area
+ * opens by itself, the others stay as the person left them.
+ */
+function ResourceRow({
+  item,
+  before,
+  selectedId,
+  navigate,
+  children,
+}: {
+  item: NavItem;
+  before?: ReactNode;
+  selectedId?: string;
+  navigate?: Navigate;
+  children: ReactNode;
+}) {
+  const holdsSelection = navItemContains(item, selectedId);
+  const [isOpen, setOpen] = useState(holdsSelection);
+  useEffect(() => {
+    if (holdsSelection) setOpen(true);
+  }, [holdsSelection]);
+  const follow = linkHandler(item.href, navigate);
+  return (
+    <Collapsible.Root open={isOpen} onOpenChange={setOpen} className="ui-nav-expandable" render={<div role="listitem" />}>
+      <div className={`ui-nav-row ui-nav-row--expandable ui-nav-row--resource${holdsSelection ? ' ui-nav-row--current' : ''}`}>
+        <a
+          className="ui-nav-row__main"
+          href={item.href}
+          onClick={(event) => {
+            setOpen(true);
+            follow?.(event);
+          }}
+        >
+          <span className="ui-nav-row__label">{item.label}</span>
+        </a>
+        <Collapsible.Trigger className="ui-nav-row__toggle" aria-label={`Áreas de ${item.label}`}>
+          {before !== undefined && (
+            <span className="ui-nav-row__icon" aria-hidden="true">
+              {before}
+            </span>
+          )}
+          <span className="ui-nav-row__chevron ui-nav-row__chevron--open" aria-hidden="true">
+            <ChevronDownIcon label="" size="small" />
+          </span>
+          <span className="ui-nav-row__chevron ui-nav-row__chevron--closed" aria-hidden="true">
+            <ChevronRightIcon label="" size="small" />
+          </span>
+        </Collapsible.Trigger>
+        {item.after !== undefined && <span className="ui-nav-row__actions">{item.after}</span>}
+      </div>
+      <Collapsible.Panel className="ui-nav-expandable__panel" render={<div role="list" />}>
+        {children}
+      </Collapsible.Panel>
+    </Collapsible.Root>
+  );
+}
+
 function Section({ heading, children }: { heading?: string; children: ReactNode }) {
   const headingId = useId();
   return (
@@ -136,19 +195,28 @@ export function SideNavMenu({ sections, selectedId, navigate }: { sections: NavS
   );
 }
 
-/** One side-nav entry; an item with children becomes an expandable row. */
+/** One side-nav entry; an item with children becomes a resource row with its areas below it. */
 export function NavMenuItem({ item, selectedId, navigate }: { item: NavItem; selectedId?: string; navigate?: Navigate }) {
   const before = item.before ?? (item.icon ? <item.icon label="" color="currentColor" /> : undefined);
   if (item.children?.length) {
     return (
-      <ExpandableRow label={item.label} before={before}>
+      <ResourceRow item={item} before={before} {...(selectedId ? { selectedId } : {})} {...(navigate ? { navigate } : {})}>
         {item.children.map((child) => (
           <NavMenuItem key={child.id} item={child} {...(selectedId ? { selectedId } : {})} {...(navigate ? { navigate } : {})} />
         ))}
-      </ExpandableRow>
+      </ResourceRow>
     );
   }
-  return <LinkRow href={item.href} label={item.label} before={before} isSelected={item.id === selectedId} navigate={navigate} />;
+  return (
+    <LinkRow
+      href={item.href}
+      label={item.label}
+      before={before}
+      after={item.after}
+      isSelected={item.id === selectedId}
+      navigate={navigate}
+    />
+  );
 }
 
 export type ProjectLink = {

@@ -1,0 +1,107 @@
+/*
+ * Layers: blanket 500 and dialog 510, above the shell; menus 520, so a menu opened inside a dialog
+ * shows in front of it; tooltips on top.
+ */
+.ui-modal__blanket {
+  position: fixed;
+  z-index: 500;
+  inset: 0;
+  background-color: var(--ui-blanket);
+  transition: opacity var(--ui-duration-200) var(--ui-easing-out);
+}
+.ui-modal__blanket[data-starting-style],
+.ui-modal__blanket[data-ending-style] {
+  opacity: 0;
+}
+
+/* The dialog sits 60 px from the top and centered; a taller one scrolls its body, not the page. */
+.ui-modal__viewport {
+  position: fixed;
+  z-index: 510;
+  inset: 0;
+  display: flex;
+  box-sizing: border-box;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 60px var(--ui-space-24);
+}
+
+.ui-modal {
+  display: flex;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  max-block-size: calc(100dvh - 120px);
+  flex-direction: column;
+  border-radius: var(--ui-radius-12);
+  background-color: var(--ui-surface-overlay);
+  box-shadow: var(--ui-shadow-overlay);
+  color: var(--ui-text);
+  outline: none;
+  transition:
+    opacity var(--ui-duration-200) var(--ui-easing-out),
+    transform var(--ui-duration-200) var(--ui-easing-out);
+}
+.ui-modal[data-starting-style],
+.ui-modal[data-ending-style] {
+  opacity: 0;
+  transform: translateY(var(--ui-space-8));
+}
+.ui-modal--small {
+  inline-size: 400px;
+}
+.ui-modal--medium {
+  inline-size: 600px;
+}
+.ui-modal--large {
+  inline-size: 800px;
+}
+.ui-modal--x-large {
+  inline-size: 968px;
+}
+
+.ui-modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  column-gap: var(--ui-space-8);
+  padding: var(--ui-space-24) var(--ui-space-24) var(--ui-space-16);
+}
+
+.ui-modal__heading {
+  display: flex;
+  min-inline-size: 0;
+  flex-direction: column;
+  row-gap: var(--ui-space-4);
+}
+
+.ui-modal__eyebrow {
+  color: var(--ui-text-muted);
+  font: var(--ui-font-body-s);
+}
+
+.ui-modal__title {
+  margin: 0;
+  font: var(--ui-font-heading-m);
+  overflow-wrap: anywhere;
+}
+
+.ui-modal__actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  column-gap: var(--ui-space-4);
+}
+
+.ui-modal__body {
+  min-block-size: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 0 var(--ui-space-24) var(--ui-space-24);
+}
+
+.ui-modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  column-gap: var(--ui-space-8);
+  padding: var(--ui-space-16) var(--ui-space-24) var(--ui-space-24);
+}

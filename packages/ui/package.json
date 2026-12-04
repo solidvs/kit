@@ -1,6 +1,6 @@
 {
   "name": "@solidvs/ui",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "User interface of the standard stack: platform components on Base UI and dnd-kit, the platform tokens, fonts, icons, application shell, project page and board (ADR-0011).",
   "type": "module",
   "license": "Apache-2.0",
