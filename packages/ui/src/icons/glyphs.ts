@@ -3,6 +3,8 @@
  * 16-unit grid, generated from its library.json by scripts/generate-glyphs.ts. Do not edit by hand.
  */
 export const GLYPHS = {
+  // A link between a user account and another entity, such as a user linked to a carrier
+  AccountLink: "<rect x=\"3.25\" y=\"1.25\" width=\"5\" height=\"5\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M1.25 14.75V11.25A2.25 2.25 0 0 1 3.5 9H6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M10.75 10.25H10.25A1.75 2.25 0 0 0 10.25 14.75H10.75M12.75 10.25H13A1.75 2.25 0 0 1 13 14.75H12.75M10 12.5H13.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
   // Create or add an object
   Add: "<path d=\"M8 2.75V13.25M2.75 8H13.25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
   // Source code of a system or project
@@ -19,6 +21,8 @@ export const GLYPHS = {
   Calendar: "<rect x=\"1.25\" y=\"2.75\" width=\"13.5\" height=\"12\" rx=\"2.25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M4.75 1.25V4.25M11.25 1.25V4.25M1.25 7H14.75\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
   // A carrier: the company that transports goods (transportadora)
   Carrier: "<path d=\"M1.25 10.25V3.75A1 1 0 0 1 2.25 2.75H8.75A1 1 0 0 1 9.75 3.75V9.75A1 1 0 0 1 8.75 10.75H7M9.75 5.25H12L14.75 8.25V10.25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"4\" cy=\"13\" r=\"1.25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"12\" cy=\"13\" r=\"1.25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+  // A sales channel
+  Channel: "<path d=\"M1.25 5.5L2.5 1.75H13.5L14.75 5.5A2.25 1.25 0 0 1 10.25 5.5A2.25 1.25 0 0 1 5.75 5.5A2.25 1.25 0 0 1 1.25 5.5ZM2.25 8V14.75H13.75V8M6.5 14.75V11H9.5V14.75\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
   // Reports and analytics
   ChartBar: "<rect x=\"2\" y=\"8\" width=\"2.75\" height=\"5.25\" rx=\"0.75\" fill=\"currentColor\" stroke=\"none\"/><rect x=\"6.75\" y=\"2.75\" width=\"2.75\" height=\"10.25\" rx=\"0.75\" fill=\"currentColor\" stroke=\"none\"/><rect x=\"11.25\" y=\"5.75\" width=\"2.75\" height=\"7.25\" rx=\"0.75\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M1.25 14.75H14.75\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
   // Open a menu or expand a section
@@ -31,6 +35,8 @@ export const GLYPHS = {
   Clock: "<circle cx=\"8\" cy=\"8\" r=\"6.75\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M8 4.5V8L10.5 10.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
   // A source code repository
   CodeFolder: "<path d=\"M13.75 7.25V6.5A2.25 2.25 0 0 0 11.5 4.25H7.75L5.75 2.25H3.5A2.25 2.25 0 0 0 1.25 4.5V10.5A2.25 2.25 0 0 0 3.5 12.5H6M10.5 10L8.75 12L10.5 14.25M13.25 10L14.75 12L13.25 14.25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+  // A customer, as a company
+  Customer: "<path d=\"M2.25 14.75V3.5A2.25 2.25 0 0 1 4.5 1.25H11.5A2.25 2.25 0 0 1 13.75 3.5V14.75M1.25 14.75H14.75M6.75 14.75V12H9.25V14.75\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"4.75\" y=\"4\" width=\"2\" height=\"2\" rx=\"0.5\" fill=\"currentColor\" stroke=\"none\"/><rect x=\"9.25\" y=\"4\" width=\"2\" height=\"2\" rx=\"0.5\" fill=\"currentColor\" stroke=\"none\"/><rect x=\"4.75\" y=\"7.75\" width=\"2\" height=\"2\" rx=\"0.5\" fill=\"currentColor\" stroke=\"none\"/><rect x=\"9.25\" y=\"7.75\" width=\"2\" height=\"2\" rx=\"0.5\" fill=\"currentColor\" stroke=\"none\"/>",
   // A dashboard (overview of indicators)
   Dashboard: "<path d=\"M3.25 14A6.75 6.75 0 1 1 12.75 14M8 9L10.75 6.25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"8\" cy=\"9\" r=\"1.5\" fill=\"currentColor\" stroke=\"none\"/>",
   // A database
@@ -61,6 +67,8 @@ export const GLYPHS = {
   Link: "<path d=\"M6.5 4.75H4.5A3.25 3.25 0 0 0 4.5 11.25H6.5M9.5 4.75H11.5A3.25 3.25 0 0 1 11.5 11.25H9.5M5.25 8H10.75\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
   // List view, or a bulleted list
   ListBulleted: "<circle cx=\"1.75\" cy=\"3.25\" r=\"1.25\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"1.75\" cy=\"8\" r=\"1.25\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"1.75\" cy=\"12.75\" r=\"1.25\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M5.75 3.25H14.5M5.75 8H14.5M5.75 12.75H14.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+  // A log: the recorded history of a system's events and changes
+  Log: "<path d=\"M10 2.25H4.5A2.25 2.25 0 0 0 2.25 4.5V11.5A2.25 2.25 0 0 0 4.5 13.75H11.5A2.25 2.25 0 0 0 13.75 11.5V6ZM10 2.25V5A1 1 0 0 0 11 6H13.75M6.25 7.75L4.75 9.5L6.25 11.25M9.75 7.75L11.25 9.5L9.75 11.25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
   // A map of connected topics (mind map), such as the standard stack
   MindMap: "<rect x=\"1.25\" y=\"6\" width=\"3.75\" height=\"3.75\" rx=\"1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"11\" y=\"1.25\" width=\"3.75\" height=\"3.75\" rx=\"1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"11\" y=\"11\" width=\"3.75\" height=\"3.75\" rx=\"1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M5 8H8M11 3.25H9A1 1 0 0 0 8 4.25V11.75A1 1 0 0 0 9 12.75H11\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
   // A network: connectivity, network devices and segments
@@ -69,10 +77,14 @@ export const GLYPHS = {
   Notification: "<path d=\"M3.25 11.5V6.5A4.75 4.75 0 0 1 12.75 6.5V11.5M1.75 11.5H14.25M6.25 14.5H9.75\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
   // An occurrence: an incident recorded on a delivery (damage, delay, shortage), and its types
   Occurrence: "<path d=\"M5.5 2.25H5A2.25 2.25 0 0 0 2.75 4.5V12.5A2.25 2.25 0 0 0 5 14.75H11A2.25 2.25 0 0 0 13.25 12.5V4.5A2.25 2.25 0 0 0 11 2.25H10.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"5.5\" y=\"1.25\" width=\"5\" height=\"2.5\" rx=\"1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M8 6.5V9.25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"8\" cy=\"12\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>",
+  // A type of logistics or fiscal operation (natureza de operação)
+  OperationType: "<path d=\"M1.25 5H13.75M10.75 2L13.75 5L10.75 8M14.75 11H2.25M5.25 8L2.25 11L5.25 14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
   // A document page
   Page: "<path d=\"M10 2.25H4.5A2.25 2.25 0 0 0 2.25 4.5V11.5A2.25 2.25 0 0 0 4.5 13.75H11.5A2.25 2.25 0 0 0 13.75 11.5V6ZM10 2.25V5A1 1 0 0 0 11 6H13.75M5 8.25H9M5 11H11\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+  // Parameters of a system: the values that configure how it works (settings stays for administration)
+  Parameters: "<path d=\"M1.25 3.25H9.25M12.25 3.25H14.75M1.25 8H3.75M6.75 8H14.75M1.25 12.75H8M11 12.75H14.75\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"10.75\" cy=\"3.25\" r=\"1.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"5.25\" cy=\"8\" r=\"1.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"9.5\" cy=\"12.75\" r=\"1.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
   // A person or user: owner, assignee, contributor
-  Person: "<circle cx=\"8\" cy=\"4.75\" r=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M2.25 14.75A6 6 0 0 1 13.75 14.75\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+  Person: "<rect x=\"5\" y=\"1.75\" width=\"6\" height=\"6\" rx=\"2.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M2.25 14.75V12.75A2.25 2.25 0 0 1 4.5 10.5H11.5A2.25 2.25 0 0 1 13.75 12.75V14.75\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
   // High priority of a work item
   PriorityHigh: "<path d=\"M3.75 7L8 2.75L12.5 7M3.75 12.75L8 8.25L12.5 12.75\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
   // Low priority of a work item
@@ -81,6 +93,8 @@ export const GLYPHS = {
   PriorityMedium: "<path d=\"M2.75 5.5H13.25M2.75 10.5H13.25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
   // Help and tips
   QuestionCircle: "<circle cx=\"8\" cy=\"8\" r=\"6.75\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M6 6A2 2 0 1 1 8 8V9.25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"8\" cy=\"11.75\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>",
+  // A purchase quotation (cotação): prices requested from suppliers
+  Quotation: "<path d=\"M5 2.75H12.5A2.25 2.25 0 0 1 14.75 5V11A2.25 2.25 0 0 1 12.5 13.25H5L1.25 8ZM8.5 6.25H12M8.5 9.75H11\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"5.25\" cy=\"8\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>",
   // A geographic region: a state, an area of operation or a delivery region
   Region: "<path d=\"M1.25 3.75L5.5 2L10.5 3.75L14.75 2V12.25L10.5 14L5.5 12.25L1.25 14ZM5.5 2V12.25M10.5 3.75V14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
   // A return of goods or a document to its sender (devolução)
@@ -97,12 +111,14 @@ export const GLYPHS = {
   ShowMoreHorizontal: "<circle cx=\"2.25\" cy=\"8\" r=\"1.5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"8\" cy=\"8\" r=\"1.5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"13.75\" cy=\"8\" r=\"1.5\" fill=\"currentColor\" stroke=\"none\"/>",
   // Star (favorite) an object that is not starred
   StarUnstarred: "<path d=\"M8 1.5L10 5.75L14.75 6.5L11 9.5L12 14.25L8 11.75L4 14.25L5 9.5L1.25 6.5L6 5.75Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+  // A satisfaction survey
+  Survey: "<circle cx=\"8\" cy=\"8\" r=\"6.75\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M5.25 9.75A3 3 0 0 0 10.75 9.75\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"5.75\" cy=\"6.25\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"10.25\" cy=\"6.25\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>",
   // Theme and color mode switching
   Theme: "<circle cx=\"8\" cy=\"8\" r=\"6.75\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M8 1.25A6.75 6.75 0 0 1 8 14.75Z\" fill=\"currentColor\" stroke=\"none\"/>",
   // The timeline (schedule) view of a project
   Timeline: "<rect x=\"1\" y=\"1.5\" width=\"8.25\" height=\"3\" rx=\"1.5\" fill=\"currentColor\" stroke=\"none\"/><rect x=\"5.75\" y=\"6.5\" width=\"9.25\" height=\"3\" rx=\"1.5\" fill=\"currentColor\" stroke=\"none\"/><rect x=\"3.25\" y=\"11.5\" width=\"7\" height=\"3\" rx=\"1.5\" fill=\"currentColor\" stroke=\"none\"/>",
   // The folder of users: people and their access
-  UserFolder: "<path d=\"M13.75 7.25V6.5A2.25 2.25 0 0 0 11.5 4.25H7.75L5.75 2.25H3.5A2.25 2.25 0 0 0 1.25 4.5V10.5A2.25 2.25 0 0 0 3.5 12.5H6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"11.75\" cy=\"11.25\" r=\"1.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M9 14.75A3 3 0 0 1 14.5 14.75\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+  UserFolder: "<path d=\"M13.75 7.25V6.5A2.25 2.25 0 0 0 11.5 4.25H7.75L5.75 2.25H3.5A2.25 2.25 0 0 0 1.25 4.5V10.5A2.25 2.25 0 0 0 3.5 12.5H6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"10.25\" y=\"9.75\" width=\"3\" height=\"3\" rx=\"1.25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M9 14.75V14A1 1 0 0 1 10 13H13.5A1 1 0 0 1 14.5 14V14.75\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
   // Bug work type
   Bug: "<path d=\"M3.75 0.5H12.25A3.25 3.25 0 0 1 15.5 3.75V12.25A3.25 3.25 0 0 1 12.25 15.5H3.75A3.25 3.25 0 0 1 0.5 12.25V3.75A3.25 3.25 0 0 1 3.75 0.5ZM6.5 4.75H9.5A1.5 1.5 0 0 1 11.25 6.5V7H12.25A0.5 0.5 0 0 1 12.25 8H11.25V9.5H12.25A0.5 0.5 0 0 1 12.25 10.75H11.25A3.25 3.25 0 0 1 4.75 10.75H3.75A0.5 0.5 0 0 1 3.75 9.5H4.75V8H3.75A0.5 0.5 0 0 1 3.75 7H4.75V6.5A1.5 1.5 0 0 1 6.5 4.75ZM5.75 4A2.25 2.25 0 0 1 10.25 4Z\" fill=\"currentColor\" stroke=\"none\" fill-rule=\"evenodd\"/>",
   // Story work type
