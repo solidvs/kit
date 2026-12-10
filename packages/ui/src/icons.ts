@@ -42,6 +42,7 @@ export const ListBulletedIcon = /* @__PURE__ */ createIcon('ListBulleted', 'List
 export const MinusIcon = /* @__PURE__ */ createIcon('Minus', 'MinusIcon');
 export const NetworkIcon = /* @__PURE__ */ createIcon('Network', 'NetworkIcon');
 export const NotificationIcon = /* @__PURE__ */ createIcon('Notification', 'NotificationIcon');
+export const OccurrenceIcon = /* @__PURE__ */ createIcon('Occurrence', 'OccurrenceIcon');
 export const PageIcon = /* @__PURE__ */ createIcon('Page', 'PageIcon');
 export const PersonIcon = /* @__PURE__ */ createIcon('Person', 'PersonIcon');
 export const PriorityHighIcon = /* @__PURE__ */ createIcon('PriorityHigh', 'PriorityHighIcon');
