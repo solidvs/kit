@@ -3,7 +3,7 @@
 Every component reads its field (`Field`) for id, `aria-describedby`, required, invalid and disabled
 state, so a form only writes the label once. Values are strings, as with the browser's controls:
 empty means nothing chosen. All are in the gallery (`packages/gallery`, sections `forms`, `table`,
-`messages`, `record`, `shell-minimal`, `shell-profile-menu`).
+`messages`, `record`, `choices`, `confirm-open`, `standalone`, `shell-minimal`, `shell-profile-menu`).
 
 | Component | Props (main) | Replaces in the systems |
 |---|---|---|
@@ -14,6 +14,10 @@ empty means nothing chosen. All are in the gallery (`packages/gallery`, sections
 | `FormFooter` | `align` (`end`), `description`; children = buttons, primary last | loose `Inline` of buttons |
 | `Select` | `options: {value,label,description?,isDisabled?}[]`, `value`, `onChange(value)`, `placeholder`, `isSearchable` (default from 9 options), `isClearable`, `isCompact`, `isInvalid`, `isDisabled`, `noOptionsMessage` | native `<select>` (`Select` of Controls) |
 | `DatePicker` | `value` / `onChange` in `AAAA-MM-DD` (empty = none), `minDate`, `maxDate`, `isClearable`, `isCompact`, `placeholder` (`dd/mm/aaaa`) | `<input type="date">` (`Input`) |
+| `DateTimePicker` | `value` / `onChange` in `AAAA-MM-DDTHH:mm` (the datetime-local format; empty while a part is missing), `minDate`, `maxDate`, `isCompact`; time typed as `hh:mm` | `<input type="datetime-local">` |
+| `RadioGroup` | `label`, `description`, `options: {value,label,description?,isDisabled?}[]`, `value` ('' = none), `onChange(value)`, `isInline`, `isRequired`, `isDisabled`, `helperMessage`, `errorMessage`, `name` | native radios |
+| `useConfirm()` | `confirm({title, description, confirmLabel, cancelLabel, appearance: default · warning · danger})` → `Promise<boolean>`; the dialog is rendered by `PlatformProvider` | `window.confirm` |
+| `StandalonePage` | `systemName`, `systemIcon`, `headerActions`, `title`, `description`, `width` (`small` 400 · `medium` 640 · `large` 960), `isCard` | pages outside the shell: sign-in, "sem acesso", public links |
 | `Calendar` | `value`, `onChange`, `minDate`, `maxDate`, `autoFocus` | — |
 | `Checkbox` | `label`, `description`, `isChecked`, `onChange(checked)`, `isIndeterminate`, `isDisabled`, `isInvalid`, `isRequired`, `name`, `value` | native checkbox (`Checkbox` of Controls) |
 | `CheckboxGroup` | `label` (legend), `description`, `helperMessage`, `errorMessage`, `isInline` | lists of checkboxes |

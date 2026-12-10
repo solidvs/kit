@@ -30,3 +30,18 @@
 .ui-date-picker__popup[data-ending-style] {
   opacity: 0;
 }
+
+/* Date and time on one line: the date picker, then a narrow time field. */
+.ui-date-time-picker {
+  display: flex;
+  max-inline-size: 100%;
+  align-items: flex-start;
+  column-gap: var(--ui-space-8);
+}
+.ui-date-time-picker > .ui-date-picker {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+.ui-date-time-picker__time {
+  flex: 0 0 88px;
+}

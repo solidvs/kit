@@ -1,0 +1,88 @@
+.ui-standalone {
+  display: flex;
+  min-block-size: 100vh;
+  flex-direction: column;
+  background-color: var(--ui-surface-sunken);
+  color: var(--ui-text);
+}
+
+.ui-standalone__bar {
+  display: flex;
+  box-sizing: border-box;
+  block-size: 48px;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--ui-space-16);
+  border-block-end: 1px solid var(--ui-border);
+  background-color: var(--ui-surface);
+}
+
+.ui-standalone__system {
+  display: inline-flex;
+  min-inline-size: 0;
+  align-items: center;
+  column-gap: var(--ui-space-6);
+}
+.ui-standalone__system-name {
+  overflow: hidden;
+  font: var(--ui-font-body);
+  font-weight: var(--ui-font-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ui-standalone__actions {
+  display: inline-flex;
+  align-items: center;
+  column-gap: var(--ui-space-8);
+}
+
+.ui-standalone__main {
+  box-sizing: border-box;
+  inline-size: 100%;
+  margin-inline: auto;
+  padding: var(--ui-space-48) var(--ui-space-16);
+}
+.ui-standalone__main--small {
+  max-inline-size: calc(400px + 2 * var(--ui-space-16));
+}
+.ui-standalone__main--medium {
+  max-inline-size: calc(640px + 2 * var(--ui-space-16));
+}
+.ui-standalone__main--large {
+  max-inline-size: calc(960px + 2 * var(--ui-space-16));
+}
+@media (max-width: 480px) {
+  .ui-standalone__main {
+    padding-block: var(--ui-space-24);
+  }
+}
+
+.ui-standalone__card {
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  row-gap: var(--ui-space-16);
+  padding: var(--ui-space-32);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-8);
+  background-color: var(--ui-surface);
+}
+@media (max-width: 480px) {
+  .ui-standalone__card {
+    padding: var(--ui-space-24) var(--ui-space-16);
+  }
+}
+
+.ui-standalone__heading {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--ui-space-4);
+}
+.ui-standalone__main:not(:has(.ui-standalone__card)) > .ui-standalone__heading {
+  margin-block-end: var(--ui-space-24);
+}
+.ui-standalone__description {
+  color: var(--ui-text-muted);
+  font: var(--ui-font-body);
+}

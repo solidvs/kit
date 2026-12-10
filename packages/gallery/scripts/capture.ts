@@ -79,6 +79,16 @@ const SHOTS: Shot[] = [
   },
   { name: 'messages', section: 'messages', fullPage: true },
   { name: 'record', section: 'record', fullPage: true },
+  { name: 'choices', section: 'choices', fullPage: true },
+  {
+    name: 'confirm-open',
+    section: 'choices',
+    act: async (page) => {
+      await page.getByRole('button', { name: 'Remover ligação' }).click();
+      await page.getByRole('alertdialog').waitFor();
+    },
+  },
+  { name: 'standalone', section: 'standalone' },
   {
     name: 'shell-tooltip',
     section: 'shell-home',

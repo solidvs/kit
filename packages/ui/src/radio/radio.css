@@ -1,0 +1,53 @@
+/* 16 px circle on the first line of the label, same states as the checkbox box. */
+.ui-radio__circle {
+  display: inline-flex;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  inline-size: 16px;
+  block-size: 16px;
+  align-items: center;
+  justify-content: center;
+  margin: 2px 0 0;
+  padding: 0;
+  border: 2px solid var(--ui-border-input);
+  border-radius: var(--ui-radius-full);
+  background-color: var(--ui-bg-input);
+  cursor: inherit;
+  transition:
+    background-color var(--ui-duration-100) var(--ui-easing-out),
+    border-color var(--ui-duration-100) var(--ui-easing-out);
+}
+.ui-checkbox:hover .ui-radio__circle {
+  background-color: var(--ui-bg-input-hover);
+}
+.ui-radio__circle:focus-visible {
+  outline: var(--ui-border-width-focus) solid var(--ui-border-focused);
+  outline-offset: 2px;
+}
+.ui-radio__circle[data-checked] {
+  border-color: var(--ui-bg-selected-strong);
+  background-color: var(--ui-bg-selected-strong);
+}
+.ui-checkbox:hover .ui-radio__circle[data-checked] {
+  border-color: var(--ui-bg-selected-strong-hover);
+  background-color: var(--ui-bg-selected-strong-hover);
+}
+.ui-radio__circle[aria-invalid='true'] {
+  border-color: var(--ui-border-danger);
+}
+.ui-radio__circle[data-disabled],
+.ui-checkbox:hover .ui-radio__circle[data-disabled] {
+  border-color: var(--ui-border-disabled);
+  background-color: var(--ui-bg-disabled);
+}
+
+.ui-radio__dot {
+  display: block;
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: var(--ui-radius-full);
+  background-color: var(--ui-text-inverse);
+}
+.ui-radio__circle[data-disabled] .ui-radio__dot {
+  background-color: var(--ui-text-disabled);
+}

@@ -18,6 +18,10 @@ rule needs a reason in its pull request.
 - **The page of one record** uses `DetailLayout`: what the person does with it (forms, lists,
   activity) in the main column; its data in `DetailsPanel`s in the 360 px column beside it. Below
   880 px of content the details come first.
+- **A page outside the shell** (sign-in, "sem acesso", a link sent to someone outside) is a
+  `StandalonePage`: a bar with the system's mark and name, the content centered in a card (400 px
+  for a message or sign-in, 640 for a short form, 960 for a page of work). Never bare text on the
+  page.
 
 ## 2. Containers
 
@@ -59,7 +63,8 @@ rule needs a reason in its pull request.
 
 - **No native control is drawn by the browser**: dates are `DatePicker` (typing dd/mm/aaaa with the
   slashes added, calendar in pt-BR, clear button, min and max; value `AAAA-MM-DD`), choices are
-  `Select` (search turns on from 9 options), boxes are `Checkbox`, long text is `TextArea`.
+  `Select` (search turns on from 9 options), boxes are `Checkbox`, long text is `TextArea`, date and
+  time is `DateTimePicker`, and one choice among up to five visible options is a `RadioGroup`.
 - All controls are 40 px tall (32 px with `isCompact` in filter bars and dense tables), radius 6,
   focus ring 2 px in `border.focused`, invalid border `border.danger`.
 
@@ -80,6 +85,12 @@ rule needs a reason in its pull request.
 - **`SectionMessage`** for anything about a part of the screen: `information`, `success`, `warning`,
   `error`, `discovery`. A title says the issue, the text says how to go on; errors list every
   problem the server returned. It replaces the home-made `Problems` and `Notice`.
+- **Asking before an action** is `useConfirm()`, never `window.confirm`: the title is the question
+  ("Remover a ligação?"), the text says what happens, the button repeats the verb ("Remover").
+  `appearance: 'danger'` for what cannot be undone.
+- **A page the person cannot use** (no permission, not found) shows a `SectionMessage` or an
+  `EmptyState` with the way out, and nothing of the page that would not work: never the form
+  behind an error, never "Carregando…" after the answer came.
 
 ## 8. Shell
 

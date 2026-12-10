@@ -48,3 +48,15 @@ describe('dates', () => {
     expect(longDatePt('2026-12-31')).toBe('quinta-feira, 31 de dezembro de 2026');
   });
 });
+
+describe('time of day (DateTimePicker)', () => {
+  it('masks digits as hh:mm and accepts only real times', async () => {
+    const { maskTime, parseTime } = await import('./DateTimePicker');
+    expect(maskTime('1730')).toBe('17:30');
+    expect(maskTime('9')).toBe('9');
+    expect(maskTime('17a3')).toBe('17:3');
+    expect(parseTime('17:30')).toBe('17:30');
+    expect(parseTime('24:00')).toBeNull();
+    expect(parseTime('7:30')).toBeNull();
+  });
+});

@@ -26,7 +26,7 @@
   margin: 2px 0 0;
   padding: 0;
   border: 2px solid var(--ui-border-input);
-  border-radius: var(--ui-radius-2);
+  border-radius: var(--ui-radius-4);
   background-color: var(--ui-bg-input);
   color: var(--ui-text-inverse);
   cursor: inherit;
