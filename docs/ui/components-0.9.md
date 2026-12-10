@@ -33,5 +33,6 @@ empty means nothing chosen. All are in the gallery (`packages/gallery`, sections
 
 ## AppShell
 
-New props: `userEmail`, `onSignOut`, `helpHref`, `onNotifications`, `onAppSwitch`. The avatar opens
-the profile menu (name, e-mail, Tema, Ajuda, Sair). See the release note for what stopped rendering.
+New props: `userEmail`, `onSignOut`, `helpHref`, `helpLabel` (default "Ajuda"), `onNotifications`,
+`onAppSwitch`. The avatar opens the profile menu (name, e-mail, Tema, help item, Sair). The help item
+opens `helpHref` in a new tab and is drawn only when the system passes it; the kit holds no address. See the release note for what stopped rendering.

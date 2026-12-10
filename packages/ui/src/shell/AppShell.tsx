@@ -68,8 +68,14 @@ export type AppShellProps = {
   userEmail?: string;
   /** "Sair" in the profile menu. */
   onSignOut?: () => void;
-  /** "Ajuda" in the profile menu; opens in a new tab. */
+  /**
+   * Help item of the profile menu, opened in a new tab; drawn only with `helpHref`. The system
+   * passes the address (from its configuration) and, when it is not plain help, the label
+   * (e.g. "Abrir chamado").
+   */
   helpHref?: string;
+  /** Label of the help item. Default "Ajuda". */
+  helpLabel?: string;
   /** Rendered only for administrators, and only with `onSettings`. */
   showSettings?: boolean;
   onSettings?: () => void;
@@ -125,6 +131,7 @@ export function AppShell({
   userEmail,
   onSignOut,
   helpHref,
+  helpLabel = 'Ajuda',
   showSettings = false,
   onSettings,
   children,
@@ -276,7 +283,7 @@ export function AppShell({
                 </div>
               )}
               <div role="listitem" className="ui-topnav__action">
-                <ProfileMenu userName={userName} {...(userEmail ? { userEmail } : {})} {...(helpHref ? { helpHref } : {})} {...(onSignOut ? { onSignOut } : {})} />
+                <ProfileMenu userName={userName} {...(userEmail ? { userEmail } : {})} {...(helpHref ? { helpHref, helpLabel } : {})} {...(onSignOut ? { onSignOut } : {})} />
               </div>
             </div>
             {hasSecondary && (
@@ -360,7 +367,19 @@ function MoreActions({ children }: { children: ReactNode }) {
   );
 }
 
-function ProfileMenu({ userName, userEmail, helpHref, onSignOut }: { userName: string; userEmail?: string; helpHref?: string; onSignOut?: () => void }) {
+function ProfileMenu({
+  userName,
+  userEmail,
+  helpHref,
+  helpLabel,
+  onSignOut,
+}: {
+  userName: string;
+  userEmail?: string;
+  helpHref?: string;
+  helpLabel?: string;
+  onSignOut?: () => void;
+}) {
   const { colorMode, setColorMode } = useColorMode();
   return (
     <DropdownMenu
@@ -397,7 +416,7 @@ function ProfileMenu({ userName, userEmail, helpHref, onSignOut }: { userName: s
       {(helpHref || onSignOut) && <DropdownSeparator />}
       {helpHref && (
         <DropdownLinkItem href={helpHref} isExternal elemBefore={<QuestionCircleIcon label="" />}>
-          Ajuda
+          {helpLabel}
         </DropdownLinkItem>
       )}
       {onSignOut && (

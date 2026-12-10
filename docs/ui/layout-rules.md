@@ -87,7 +87,8 @@ rule needs a reason in its pull request.
   settings only when the system passes their handler (`onSearch`, `onAppSwitch`, `onNotifications`,
   `onSettings` with `showSettings`).
 - **The avatar opens the profile menu**: name and e-mail, Tema (Claro, Escuro, Igual ao sistema),
-  Ajuda (`helpHref`), Sair (`onSignOut`). Theme and sign out live nowhere else; the side nav footer is
+  the help item (`helpHref`, label `helpLabel`, default "Ajuda"; opens in a new tab; the address
+  comes from the system's configuration, never from the kit), Sair (`onSignOut`). Theme and sign out live nowhere else; the side nav footer is
   not for "Sair".
 
 ## 9. Interaction details
