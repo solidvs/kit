@@ -1,0 +1,74 @@
+.ui-description-list-container {
+  min-inline-size: 0;
+  container-type: inline-size;
+}
+
+.ui-description-list {
+  display: grid;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  color: var(--ui-text);
+  font: var(--ui-font-body);
+}
+
+.ui-description-list__label {
+  color: var(--ui-text-muted);
+  font: var(--ui-font-body);
+  font-weight: var(--ui-font-weight-medium);
+}
+
+.ui-description-list__value {
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.ui-description-list__none {
+  color: var(--ui-text-faint);
+}
+
+/* Horizontal: labels in a column of up to 40 % (at most 176 px), values aligned after them. */
+.ui-description-list--horizontal {
+  grid-template-columns: minmax(96px, min(40%, 176px)) minmax(0, 1fr);
+  row-gap: var(--ui-space-12);
+  column-gap: var(--ui-space-16);
+}
+.ui-description-list--horizontal .ui-description-list__item {
+  display: contents;
+}
+.ui-description-list--horizontal .ui-description-list__label {
+  padding-block-start: 0;
+}
+
+/* Vertical: label above value, in columns that drop to one on a narrow container. */
+.ui-description-list--vertical {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ui-space-16) var(--ui-space-24);
+}
+.ui-description-list--vertical .ui-description-list__item {
+  display: flex;
+  min-inline-size: 0;
+  flex-direction: column;
+  row-gap: var(--ui-space-2);
+}
+.ui-description-list--vertical .ui-description-list__label {
+  font: var(--ui-font-body-s);
+  font-weight: var(--ui-font-weight-semibold);
+}
+.ui-description-list--vertical .ui-description-list__item--wide {
+  grid-column: 1 / -1;
+}
+
+@container (min-width: 480px) {
+  .ui-description-list--vertical.ui-description-list--columns-2,
+  .ui-description-list--vertical.ui-description-list--columns-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (min-width: 720px) {
+  .ui-description-list--vertical.ui-description-list--columns-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

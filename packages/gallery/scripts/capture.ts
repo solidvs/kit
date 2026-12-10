@@ -37,13 +37,48 @@ const SHOTS: Shot[] = [
     act: (page) => page.getByRole('button', { name: 'Projetos', exact: true }).hover(),
   },
   {
-    name: 'shell-theme-menu',
+    name: 'shell-profile-menu',
     section: 'shell-home',
     act: async (page) => {
-      await page.getByRole('button', { name: 'Tema' }).click();
+      await page.getByRole('button', { name: 'Conta de Ana Souza' }).click();
       await page.getByRole('menuitemradio').first().waitFor();
     },
   },
+  { name: 'shell-minimal', section: 'shell-minimal' },
+  { name: 'forms', section: 'forms', fullPage: true },
+  {
+    name: 'forms-select-open',
+    section: 'forms',
+    act: async (page) => {
+      await page.getByRole('combobox', { name: 'Transportadora' }).click();
+      await page.getByRole('option').first().waitFor();
+    },
+  },
+  {
+    name: 'forms-search-select-open',
+    section: 'forms',
+    act: async (page) => {
+      await page.getByRole('combobox', { name: 'Cidade' }).click();
+      await page.keyboard.type('pa');
+      await page.getByRole('option').first().waitFor();
+    },
+  },
+  {
+    name: 'forms-date-picker-open',
+    section: 'forms',
+    act: async (page) => {
+      await page.getByRole('button', { name: 'Abrir calendário' }).first().click();
+      await page.getByRole('grid').waitFor();
+    },
+  },
+  { name: 'table', section: 'table', fullPage: true },
+  {
+    name: 'table-row-hover',
+    section: 'table',
+    act: (page) => page.getByRole('row', { name: 'Abrir nota 104533' }).hover(),
+  },
+  { name: 'messages', section: 'messages', fullPage: true },
+  { name: 'record', section: 'record', fullPage: true },
   {
     name: 'shell-tooltip',
     section: 'shell-home',
@@ -119,10 +154,13 @@ async function main() {
         colorScheme: mode,
         reducedMotion: 'reduce',
         locale: 'pt-BR',
+        timezoneId: 'America/Sao_Paulo',
       });
       for (const shot of SHOTS) {
         if (only && !only.includes(shot.name)) continue;
         const page = await context.newPage();
+        // The calendar marks today: a fixed clock keeps the screenshots the same on any day.
+        await page.clock.setFixedTime(new Date('2026-12-10T12:00:00-03:00'));
         await page.goto(`${BASE}/?section=${shot.section}&mode=${mode}`, { waitUntil: 'networkidle' });
         await page.addStyleTag({ content: FREEZE });
         await page.evaluate(() => document.fonts.ready);

@@ -152,3 +152,21 @@
 .ui-dropdown__item[data-checked] .ui-dropdown__radio-dot {
   fill: var(--ui-icon-inverse);
 }
+
+.ui-dropdown__item--link,
+.ui-dropdown__item--link:hover,
+.ui-dropdown__item--link:visited {
+  color: var(--ui-text);
+  text-decoration: none;
+}
+
+.ui-dropdown__separator {
+  block-size: var(--ui-border-width);
+  margin-block: var(--ui-space-6);
+  border: 0;
+  background-color: var(--ui-border);
+}
+
+.ui-dropdown__header {
+  padding: var(--ui-space-12) var(--ui-space-16) var(--ui-space-6);
+}

@@ -28,6 +28,8 @@ import {
 import { useState, type ComponentType, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 
+import { FORM_SECTIONS, RecordDemo } from './sections-forms';
+
 /*
  * The gallery renders every export of the UI package with fixed data, one section per URL
  * (`?section=<id>&mode=light|dark`). `scripts/capture.ts` screenshots each section; the screenshots
@@ -88,9 +90,16 @@ function Shell({ children, sideNav }: { children: ReactNode; sideNav?: ReactNode
       systemName="Portal de exemplo"
       systemIcon={{ glyph: 'clasp', color: 'green' }}
       userName="Ana Souza"
+      userEmail="ana.souza@exemplo.com.br"
       notificationCount={3}
+      onNotifications={noop}
       onCreate={noop}
+      onSearch={noop}
+      onAppSwitch={noop}
+      onSignOut={noop}
+      helpHref="#ajuda"
       showSettings
+      onSettings={noop}
       sideNav={
         sideNav ?? <>
           <SideNavMenu
@@ -284,6 +293,25 @@ const ICONS = Object.entries(UI)
 const SECTIONS: Record<string, () => ReactNode> = {
   area: () => <AreaDemo />,
   'area-modal': () => <AreaDemo withModal />,
+  record: () => (
+    <Shell>
+      <RecordDemo />
+    </Shell>
+  ),
+  'shell-minimal': () => (
+    <AppShell
+      systemName="Portal de exemplo"
+      systemIcon={{ glyph: 'clasp', color: 'green' }}
+      userName="Ana Souza"
+      onSignOut={noop}
+      sideNav={<SideNavMenu selectedId="home" sections={[{ id: 'main', items: [{ id: 'home', label: 'Início', href: '#home', icon: UI.HomeIcon }] }]} />}
+    >
+      <Box padding="space.24">
+        <Text color="text.muted">Sistema sem pesquisa, notificações, ajuda nem configurações: a barra de cima mostra só o que funciona.</Text>
+      </Box>
+    </AppShell>
+  ),
+  ...FORM_SECTIONS,
   shell: () => (
     <Shell>
       <ProjectDemo />

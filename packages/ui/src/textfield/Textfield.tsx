@@ -1,6 +1,7 @@
 import { Input } from '@base-ui/react/input';
 import { forwardRef, useRef, type ChangeEventHandler, type InputHTMLAttributes, type MouseEvent, type ReactNode } from 'react';
 
+import { useFieldProps } from '../field/context';
 import './textfield.css';
 
 export type TextfieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'disabled' | 'children'> & {
@@ -19,9 +20,11 @@ export type TextfieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'size' 
 
 /** Single-line text input. Clicking anywhere in the field focuses the text. */
 export const Textfield = forwardRef<HTMLInputElement, TextfieldProps>(function Textfield(
-  { isCompact = false, isDisabled = false, isInvalid = false, elemBeforeInput, elemAfterInput, testId, className, ...inputProps },
+  { isCompact = false, isDisabled: ownDisabled, isInvalid: ownInvalid, elemBeforeInput, elemAfterInput, testId, className, id: ownId, required, 'aria-describedby': ownDescribedBy, ...inputProps },
   ref,
 ) {
+  const field = useFieldProps({ id: ownId, isDisabled: ownDisabled, isInvalid: ownInvalid, isRequired: required, 'aria-describedby': ownDescribedBy });
+  const { isDisabled, isInvalid } = field;
   const inputRef = useRef<HTMLInputElement | null>(null);
   const focusInput = (event: MouseEvent<HTMLDivElement>) => {
     if (event.target === inputRef.current || isDisabled) return;
@@ -47,8 +50,11 @@ export const Textfield = forwardRef<HTMLInputElement, TextfieldProps>(function T
           else if (ref) ref.current = node as HTMLInputElement | null;
         }}
         className="ui-textfield__input"
+        id={field.id}
         disabled={isDisabled}
+        required={field.isRequired || undefined}
         aria-invalid={isInvalid || undefined}
+        aria-describedby={field.describedBy}
         data-testid={testId}
         {...inputProps}
       />
