@@ -4,6 +4,7 @@ import { Breadcrumbs, BreadcrumbsItem } from '../breadcrumbs/Breadcrumbs';
 import { Heading } from '../primitives/Text';
 import { linkHandler, type Navigate } from '../shell/navigate';
 import type { AreaBreadcrumb, AreaTab } from './AreaPage';
+import '../tabs/tabs.css';
 import './area-page.css';
 import './page-header.css';
 
