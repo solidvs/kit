@@ -74,7 +74,7 @@ export const GLYPHS = {
   // Notifications
   Notification: "<path d=\"M3.25 11.5V6.5A4.75 4.75 0 0 1 12.75 6.5V11.5M1.75 11.5H14.25M6.25 14.5H9.75\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
   // An occurrence: an incident recorded on a delivery (damage, delay, shortage), and its types
-  Occurrence: "<path d=\"M5.5 2.25H5A2.25 2.25 0 0 0 2.75 4.5V12.5A2.25 2.25 0 0 0 5 14.75H11A2.25 2.25 0 0 0 13.25 12.5V4.5A2.25 2.25 0 0 0 11 2.25H10.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"5.5\" y=\"1.25\" width=\"5\" height=\"2.5\" rx=\"1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M8 6.5V9.25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"8\" cy=\"12\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>",
+  Occurrence: "<path d=\"M3.25 14.25H12.75M4.25 14.25L4.75 9.5A3.25 3.25 0 0 1 11.25 9.5L11.75 14.25M8 1.25V3M3 3.25L4.25 4.5M13 3.25L11.75 4.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
   // A type of logistics or fiscal operation (natureza de operação)
   OperationType: "<path d=\"M1.25 5H13.75M10.75 2L13.75 5L10.75 8M14.75 11H2.25M5.25 8L2.25 11L5.25 14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
   // A document page
@@ -103,6 +103,8 @@ export const GLYPHS = {
   Screen: "<rect x=\"1.25\" y=\"1.75\" width=\"13.5\" height=\"9.25\" rx=\"2.25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M8 11V14.25M4.75 14.25H11.25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
   // Search
   Search: "<circle cx=\"6.75\" cy=\"6.75\" r=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M10.5 10.5L14.25 14.25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+  // Security or protection: something protected, verified or allowed
+  Security: "<path d=\"M8 1.25L13.25 3.25V7.5C13.25 10.75 11.25 13.25 8 14.75C4.75 13.25 2.75 10.75 2.75 7.5V3.25Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M5.5 8L7.25 9.75L10.5 6.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
   // Settings of an object or of the user
   Settings: "<path d=\"M6.5 1.5A6.75 6.75 0 0 1 9.5 1.5L10.5 3.75L13 3.5A6.75 6.75 0 0 1 14.5 6L13 8L14.5 10A6.75 6.75 0 0 1 13 12.5L10.5 12.25L9.5 14.5A6.75 6.75 0 0 1 6.5 14.5L5.5 12.25L3 12.5A6.75 6.75 0 0 1 1.5 10L3 8L1.5 6A6.75 6.75 0 0 1 3 3.5L5.5 3.75Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"8\" cy=\"8\" r=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
   // Share an object with people

@@ -60,6 +60,7 @@ export const ReturnIcon = /* @__PURE__ */ createIcon('Return', 'ReturnIcon');
 export const ScreenIcon = /* @__PURE__ */ createIcon('Screen', 'ScreenIcon');
 export const QuestionCircleIcon = /* @__PURE__ */ createIcon('QuestionCircle', 'QuestionCircleIcon');
 export const SearchIcon = /* @__PURE__ */ createIcon('Search', 'SearchIcon');
+export const SecurityIcon = /* @__PURE__ */ createIcon('Security', 'SecurityIcon');
 export const SettingsIcon = /* @__PURE__ */ createIcon('Settings', 'SettingsIcon');
 export const ShareIcon = /* @__PURE__ */ createIcon('Share', 'ShareIcon');
 export const ShopIcon = /* @__PURE__ */ createIcon('Shop', 'ShopIcon');
