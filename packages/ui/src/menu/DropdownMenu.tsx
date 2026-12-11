@@ -168,3 +168,34 @@ export function DropdownItemRadio({ value, children, isDisabled = false }: Dropd
     </Menu.RadioItem>
   );
 }
+
+export type DropdownLinkItemProps = {
+  href: string;
+  children: ReactNode;
+  elemBefore?: ReactNode;
+  elemAfter?: ReactNode;
+  description?: ReactNode;
+  /** Opens the link in a new tab (an external help page, for example). */
+  isExternal?: boolean;
+};
+
+/** One item of a `DropdownMenu` that goes to a page: a real link (open in a new tab, copy the address). */
+export function DropdownLinkItem({ href, children, elemBefore, elemAfter, description, isExternal = false }: DropdownLinkItemProps) {
+  return (
+    <Menu.LinkItem className="ui-dropdown__item ui-dropdown__item--link" href={href} closeOnClick {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+      <ItemContent before={elemBefore} description={description} after={elemAfter}>
+        {children}
+      </ItemContent>
+    </Menu.LinkItem>
+  );
+}
+
+/** A line between groups of items. */
+export function DropdownSeparator() {
+  return <Menu.Separator className="ui-dropdown__separator" />;
+}
+
+/** Non-interactive content at the top of a menu, such as who is signed in. */
+export function DropdownHeader({ children }: { children: ReactNode }) {
+  return <div className="ui-dropdown__header">{children}</div>;
+}

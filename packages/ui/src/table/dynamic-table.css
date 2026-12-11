@@ -1,0 +1,148 @@
+.ui-dynamic-table {
+  display: flex;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  flex-direction: column;
+  color: var(--ui-text);
+  font: var(--ui-font-body);
+}
+
+.ui-dynamic-table__scroll {
+  position: relative;
+  overflow-x: auto;
+}
+
+.ui-dynamic-table__table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.ui-dynamic-table__scroll--loading .ui-dynamic-table__table tbody {
+  opacity: var(--ui-opacity-loading);
+}
+
+.ui-dynamic-table__head {
+  box-sizing: border-box;
+  block-size: 36px;
+  padding: var(--ui-space-4) var(--ui-space-8);
+  border-block-end: 2px solid var(--ui-border);
+  color: var(--ui-text-muted);
+  font: var(--ui-font-body-s);
+  font-weight: var(--ui-font-weight-semibold);
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+.ui-dynamic-table__sort {
+  display: inline-flex;
+  align-items: center;
+  column-gap: var(--ui-space-4);
+  margin: 0 calc(-1 * var(--ui-space-4));
+  padding: var(--ui-space-2) var(--ui-space-4);
+  border: 0;
+  border-radius: var(--ui-radius-4);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.ui-dynamic-table__sort:hover {
+  background-color: var(--ui-bg-neutral-quiet-hover);
+  color: var(--ui-text);
+}
+.ui-dynamic-table__sort:focus-visible {
+  outline: var(--ui-border-width-focus) solid var(--ui-border-focused);
+}
+.ui-dynamic-table__sort-icon {
+  display: inline-flex;
+  opacity: 0;
+}
+.ui-dynamic-table__sort:hover .ui-dynamic-table__sort-icon,
+.ui-dynamic-table__sort:focus-visible .ui-dynamic-table__sort-icon,
+.ui-dynamic-table__sort-icon--active {
+  opacity: 1;
+}
+
+.ui-dynamic-table__cell {
+  box-sizing: border-box;
+  block-size: 40px;
+  padding: var(--ui-space-8);
+  border-block-end: var(--ui-border-width) solid var(--ui-border);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.ui-dynamic-table__cell--wrap {
+  white-space: normal;
+}
+.ui-dynamic-table__cell--start {
+  text-align: start;
+}
+.ui-dynamic-table__cell--end {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.ui-dynamic-table__cell--center {
+  text-align: center;
+}
+
+.ui-dynamic-table__row:hover {
+  background-color: var(--ui-bg-neutral-quiet-hover);
+}
+.ui-dynamic-table__row--interactive {
+  cursor: pointer;
+}
+.ui-dynamic-table__row--interactive:active {
+  background-color: var(--ui-bg-neutral-quiet-active);
+}
+.ui-dynamic-table__row--interactive:focus-visible {
+  outline: var(--ui-border-width-focus) solid var(--ui-border-focused);
+  outline-offset: -2px;
+}
+
+.ui-dynamic-table__spinner {
+  position: absolute;
+  inset: 36px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.ui-dynamic-table__loading-space {
+  block-size: 120px;
+}
+
+.ui-dynamic-table__empty {
+  border-block-end: var(--ui-border-width) solid var(--ui-border);
+}
+
+.ui-dynamic-table__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-8);
+  padding-block: var(--ui-space-8);
+}
+
+.ui-dynamic-table__count {
+  color: var(--ui-text-muted);
+  font: var(--ui-font-body-s);
+}
+
+.ui-dynamic-table__pages {
+  display: flex;
+  align-items: center;
+  column-gap: var(--ui-space-4);
+}
+
+.ui-dynamic-table__page {
+  padding-inline: var(--ui-space-8);
+  color: var(--ui-text-muted);
+  font: var(--ui-font-body-s);
+}
+
+/* Same box as a sortable header's button, so every header label sits on one line. */
+.ui-dynamic-table__head-label {
+  display: inline-block;
+  padding-block: var(--ui-space-2);
+}

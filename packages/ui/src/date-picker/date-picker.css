@@ -1,0 +1,47 @@
+.ui-date-picker {
+  display: flex;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.ui-date-picker__buttons {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  column-gap: var(--ui-space-2);
+  padding-inline-end: var(--ui-space-4);
+}
+
+.ui-date-picker__positioner {
+  z-index: 520;
+}
+
+.ui-date-picker__popup {
+  box-sizing: border-box;
+  border-radius: var(--ui-radius-8);
+  background-color: var(--ui-surface-overlay);
+  box-shadow: var(--ui-shadow-overlay);
+  outline: none;
+  transform-origin: var(--transform-origin);
+  transition: opacity var(--ui-duration-150) var(--ui-easing-out);
+}
+.ui-date-picker__popup[data-starting-style],
+.ui-date-picker__popup[data-ending-style] {
+  opacity: 0;
+}
+
+/* Date and time on one line: the date picker, then a narrow time field. */
+.ui-date-time-picker {
+  display: flex;
+  max-inline-size: 100%;
+  align-items: flex-start;
+  column-gap: var(--ui-space-8);
+}
+.ui-date-time-picker > .ui-date-picker {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+.ui-date-time-picker__time {
+  flex: 0 0 88px;
+}

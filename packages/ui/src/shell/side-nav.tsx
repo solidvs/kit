@@ -30,8 +30,8 @@ export type NavItem = {
   after?: ReactNode;
   /**
    * The resource's areas. The row becomes expandable; its label links to `href`, the resource's home
-   * (by convention its first area), and the icon slot shows a chevron that only opens and closes the
-   * group. The group starts open when it holds the selected item and opens when the selection moves in.
+   * (by convention its first area), the icon stays before the label, and a chevron after the label,
+   * always shown (pointing right when closed, down when open), only opens and closes the group. The group starts open when it holds the selected item and opens when the selection moves in.
    */
   children?: NavItem[];
 };
@@ -108,8 +108,8 @@ function ExpandableRow({ label, before, actions, children }: { label: string; be
 }
 
 /**
- * A resource in the side nav: its label links to the resource's home, its chevron opens and closes its
- * areas. Unlike `ExpandableRow`, the open state follows the page: the group holding the selected area
+ * A resource in the side nav: its label links to the resource's home; the chevron at the end of the
+ * row, always shown, opens and closes its areas. Unlike `ExpandableRow`, the open state follows the page: the group holding the selected area
  * opens by itself, the others stay as the person left them.
  */
 function ResourceRow({
@@ -144,20 +144,19 @@ function ResourceRow({
         >
           <span className="ui-nav-row__label">{item.label}</span>
         </a>
-        <Collapsible.Trigger className="ui-nav-row__toggle" aria-label={`Áreas de ${item.label}`}>
-          {before !== undefined && (
-            <span className="ui-nav-row__icon" aria-hidden="true">
-              {before}
+        {before !== undefined && (
+          <span className="ui-nav-row__before" aria-hidden="true">
+            {before}
+          </span>
+        )}
+        <span className="ui-nav-row__end">
+          {item.after !== undefined && <span className="ui-nav-row__actions">{item.after}</span>}
+          <Collapsible.Trigger className="ui-nav-row__toggle" aria-label={`Áreas de ${item.label}`}>
+            <span className="ui-nav-row__disclosure" aria-hidden="true">
+              <ChevronRightIcon label="" size="small" />
             </span>
-          )}
-          <span className="ui-nav-row__chevron ui-nav-row__chevron--open" aria-hidden="true">
-            <ChevronDownIcon label="" size="small" />
-          </span>
-          <span className="ui-nav-row__chevron ui-nav-row__chevron--closed" aria-hidden="true">
-            <ChevronRightIcon label="" size="small" />
-          </span>
-        </Collapsible.Trigger>
-        {item.after !== undefined && <span className="ui-nav-row__actions">{item.after}</span>}
+          </Collapsible.Trigger>
+        </span>
       </div>
       <Collapsible.Panel className="ui-nav-expandable__panel" render={<div role="list" />}>
         {children}

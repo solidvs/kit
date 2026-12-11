@@ -1,0 +1,88 @@
+.ui-calendar {
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  row-gap: var(--ui-space-8);
+  padding: var(--ui-space-12);
+  color: var(--ui-text);
+  font: var(--ui-font-body);
+}
+
+.ui-calendar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--ui-space-8);
+}
+
+.ui-calendar__title {
+  font: var(--ui-font-heading-xs);
+}
+
+.ui-calendar__grid {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.ui-calendar__weekday {
+  block-size: 24px;
+  padding: 0;
+  color: var(--ui-text-muted);
+  font: var(--ui-font-body-s);
+  font-weight: var(--ui-font-weight-semibold);
+  text-align: center;
+}
+
+.ui-calendar__grid td {
+  padding: 1px;
+}
+
+.ui-calendar__day {
+  display: flex;
+  box-sizing: border-box;
+  inline-size: 36px;
+  block-size: 32px;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ui-radius-4);
+  background-color: transparent;
+  color: var(--ui-text);
+  font: var(--ui-font-body);
+  cursor: pointer;
+}
+.ui-calendar__day:hover {
+  background-color: var(--ui-bg-neutral-quiet-hover);
+}
+.ui-calendar__day:active {
+  background-color: var(--ui-bg-neutral-quiet-active);
+}
+.ui-calendar__day:focus-visible {
+  outline: var(--ui-border-width-focus) solid var(--ui-border-focused);
+  outline-offset: -2px;
+}
+.ui-calendar__day[data-outside] {
+  color: var(--ui-text-faint);
+}
+.ui-calendar__day[data-today] {
+  color: var(--ui-text-selected);
+  font-weight: var(--ui-font-weight-bold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ui-calendar__day[data-selected] {
+  background-color: var(--ui-bg-selected-strong);
+  color: var(--ui-text-inverse);
+  font-weight: var(--ui-font-weight-semibold);
+}
+.ui-calendar__day[data-selected]:hover {
+  background-color: var(--ui-bg-selected-strong-hover);
+}
+.ui-calendar__day:disabled {
+  background-color: transparent;
+  color: var(--ui-text-disabled);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}

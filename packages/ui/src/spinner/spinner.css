@@ -1,0 +1,59 @@
+.ui-spinner {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--ui-icon-muted);
+}
+.ui-spinner > svg {
+  inline-size: 100%;
+  block-size: 100%;
+  animation: ui-spin 0.86s cubic-bezier(0.4, 0.15, 0.6, 0.85) infinite;
+}
+
+@keyframes ui-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ui-loading-state {
+  display: flex;
+  box-sizing: border-box;
+  min-block-size: 160px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  row-gap: var(--ui-space-12);
+  padding: var(--ui-space-24);
+}
+.ui-loading-state__text {
+  color: var(--ui-text-muted);
+  font: var(--ui-font-body);
+}
+
+.ui-skeleton {
+  display: block;
+  max-inline-size: 100%;
+  background-color: var(--ui-skeleton);
+  animation: ui-skeleton-shimmer 1.5s ease-in-out infinite alternate;
+}
+.ui-skeleton--small {
+  border-radius: var(--ui-radius-4);
+}
+.ui-skeleton--medium {
+  border-radius: var(--ui-radius-8);
+}
+.ui-skeleton--full {
+  border-radius: var(--ui-radius-full);
+}
+
+@keyframes ui-skeleton-shimmer {
+  to {
+    background-color: var(--ui-skeleton-soft);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-skeleton {
+    animation: none;
+  }
+}
