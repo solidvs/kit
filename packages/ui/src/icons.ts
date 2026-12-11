@@ -55,6 +55,7 @@ export const PriorityLowIcon = /* @__PURE__ */ createIcon('PriorityLow', 'Priori
 export const PriorityMediumIcon = /* @__PURE__ */ createIcon('PriorityMedium', 'PriorityMediumIcon');
 export const QuotationIcon = /* @__PURE__ */ createIcon('Quotation', 'QuotationIcon');
 export const RegionIcon = /* @__PURE__ */ createIcon('Region', 'RegionIcon');
+export const RegisterIcon = /* @__PURE__ */ createIcon('Register', 'RegisterIcon');
 export const ReturnIcon = /* @__PURE__ */ createIcon('Return', 'ReturnIcon');
 export const ScreenIcon = /* @__PURE__ */ createIcon('Screen', 'ScreenIcon');
 export const QuestionCircleIcon = /* @__PURE__ */ createIcon('QuestionCircle', 'QuestionCircleIcon');

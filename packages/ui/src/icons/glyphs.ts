@@ -95,6 +95,8 @@ export const GLYPHS = {
   Quotation: "<path d=\"M3 14.75V3.5A2.25 2.25 0 0 1 5.25 1.25H10.75A2.25 2.25 0 0 1 13 3.5V14.75L11.75 13.25L10.5 14.75L9.25 13.25L8 14.75L6.75 13.25L5.5 14.75L4.25 13.25ZM9.75 4.5H7.25A1.25 1.25 0 0 0 7.25 7H8.75A1.25 1.25 0 0 1 8.75 9.5H6.25M8 3.5V4.5M8 9.5V10.75\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
   // A geographic region: a state, an area of operation or a delivery region
   Region: "<path d=\"M1.25 3.75L5.5 2L10.5 3.75L14.75 2V12.25L10.5 14L5.5 12.25L1.25 14ZM5.5 2V12.25M10.5 3.75V14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+  // A register (cadastro): the records of an entity, such as customers or carriers
+  Register: "<path d=\"M7 13.75H4.5A2.25 2.25 0 0 1 2.25 11.5V4.5A2.25 2.25 0 0 1 4.5 2.25H10L13.75 6V7M10 2.25V5A1 1 0 0 0 11 6H13.75M12 9.5V14.5M9.5 12H14.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
   // A return of goods or a document to its sender (devolução)
   Return: "<path d=\"M5.75 1.25L2.25 4.75L5.75 8.25M2.25 4.75H10A4.25 4.25 0 0 1 10 13.25H5.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
   // A system's user interface, or a device screen
