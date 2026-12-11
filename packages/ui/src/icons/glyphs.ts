@@ -15,6 +15,8 @@ export const GLYPHS = {
   AppSwitcher: "<rect x=\"1.75\" y=\"1.75\" width=\"4.5\" height=\"4.5\" rx=\"1.25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"9.75\" y=\"1.75\" width=\"4.5\" height=\"4.5\" rx=\"1.25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"1.75\" y=\"9.75\" width=\"4.5\" height=\"4.5\" rx=\"1.25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"9.75\" y=\"9.75\" width=\"4.5\" height=\"4.5\" rx=\"1.25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
   // An automation rule or automated job
   Automation: "<path d=\"M9 1.25L3.25 9H8L7 14.75L12.75 7H8Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+  // A bank or financial institution, and bank accounts
+  Bank: "<path d=\"M1.75 5.5L8 2L14.25 5.5ZM4.25 8.25V11.25M8 8.25V11.25M11.75 8.25V11.25M1.25 13.75H14.75\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
   // The board (columns of work items) of a project
   Board: "<rect x=\"1.25\" y=\"2.25\" width=\"13.5\" height=\"11.25\" rx=\"2.25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M4.75 5.5V10.5M8 5.5V7.75M11.25 5.5V9.25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
   // A date: date fields, date metadata and calendar views
@@ -53,6 +55,8 @@ export const GLYPHS = {
   FullscreenEnter: "<path d=\"M1.75 5.5V4.25A2.5 2.5 0 0 1 4.25 1.75H5.5M10.5 1.75H11.75A2.5 2.5 0 0 1 14.25 4.25V5.5M14.25 10.5V11.75A2.5 2.5 0 0 1 11.75 14.25H10.5M5.5 14.25H4.25A2.5 2.5 0 0 1 1.75 11.75V10.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
   // Public or external access (outside the organization)
   Globe: "<circle cx=\"8\" cy=\"8\" r=\"6.75\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M8 1.25A3 6.75 0 0 0 8 14.75A3 6.75 0 0 0 8 1.25ZM1.25 8H14.75\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+  // History: the past changes and events of a record (histórico)
+  History: "<path d=\"M4.25 12.5A6 6 0 1 0 2.75 8.5V10.25M1.25 8.75L2.75 10.25L4.25 8.75M8.75 5.5V8.5L10.75 10.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
   // The home page of the system
   Home: "<path d=\"M6 14.75V9.5H10V14.75H12.75A1.5 1.5 0 0 0 14.25 13.25V6.75A1 1 0 0 0 14 6L8.5 1.5A1 1 0 0 0 7.5 1.5L2 6A1 1 0 0 0 1.75 6.75V13.25A1.5 1.5 0 0 0 3.25 14.75Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
   // The user's own work and incoming items
