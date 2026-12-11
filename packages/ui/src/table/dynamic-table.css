@@ -170,12 +170,15 @@
 }
 
 /* Inside a box that scrolls sideways the header cannot follow the page; on a phone the page header
-   scrolls away, and so does the table header. */
+   scrolls away, and so does the table header. The offset goes with it: a relative cell would be
+   pushed down by it. */
 .ui-dynamic-table__scroll--overflow .ui-dynamic-table__head {
   position: relative;
+  top: auto;
 }
 @media (max-width: 640px) {
   .ui-dynamic-table__head {
     position: relative;
+    top: auto;
   }
 }
