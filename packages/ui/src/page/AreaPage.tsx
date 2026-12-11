@@ -4,6 +4,7 @@ import { Breadcrumbs, BreadcrumbsItem } from '../breadcrumbs/Breadcrumbs';
 import type { IconProps } from '../icons/Icon';
 import { Heading } from '../primitives/Text';
 import { linkHandler, type Navigate } from '../shell/navigate';
+import { useSelectedTabInView } from './route-tabs';
 import '../tabs/tabs.css';
 import './area-page.css';
 
@@ -39,6 +40,7 @@ export type AreaPageProps = {
  * in a `Modal`. A different subject or task is another area in the side nav, not a tab.
  */
 export function AreaPage({ breadcrumbs, title, icon, actions, tabs, selectedTabId, navigate, testId, children }: AreaPageProps) {
+  const tabsRef = useSelectedTabInView(selectedTabId);
   return (
     <div className="ui-area-page" data-testid={testId}>
       <div className="ui-area-page__header">
@@ -61,7 +63,7 @@ export function AreaPage({ breadcrumbs, title, icon, actions, tabs, selectedTabI
         </div>
         {tabs && tabs.length > 0 && (
           <nav className="ui-area-page__tabs" aria-label={`Visões de ${title}`}>
-            <div className="ui-tabs__list">
+            <div className="ui-tabs__list" ref={tabsRef}>
               {tabs.map((tab) => {
                 const isSelected = tab.id === selectedTabId;
                 const onClick = linkHandler(tab.href, navigate);

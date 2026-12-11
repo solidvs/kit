@@ -74,6 +74,7 @@
 
 /* The actions wrap onto more lines instead of running off the page. */
 .ui-page-header__actions {
+  max-inline-size: 100%;
   display: flex;
   min-inline-size: 0;
   flex-wrap: wrap;
@@ -82,26 +83,13 @@
   gap: var(--ui-space-8);
 }
 
-/* One level of tabs, on the header's line; they scroll sideways when they do not fit, never cut. */
+/* One level of tabs, on the header's line: they scroll sideways when they do not fit, never cut
+   (area-page.css), and the header's line is their base line. */
 .ui-page-header__tabs {
   margin-block-start: var(--ui-space-8);
 }
 .ui-page-header__tabs .ui-tabs__list {
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.ui-page-header__tabs .ui-tabs__list::-webkit-scrollbar {
-  display: none;
-}
-.ui-page-header__tabs .ui-tabs__list::before {
-  display: none;
-}
-.ui-page-header__tabs .ui-tabs__tab {
-  flex-shrink: 0;
-  overflow: visible;
-}
-.ui-page-header__tabs .ui-tabs__tab-label {
-  overflow: visible;
+  background: none;
 }
 
 .ui-page-header__bottom-bar {

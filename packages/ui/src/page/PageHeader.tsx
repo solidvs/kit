@@ -4,6 +4,7 @@ import { Breadcrumbs, BreadcrumbsItem } from '../breadcrumbs/Breadcrumbs';
 import { Heading } from '../primitives/Text';
 import { linkHandler, type Navigate } from '../shell/navigate';
 import type { AreaBreadcrumb, AreaTab } from './AreaPage';
+import { useSelectedTabInView } from './route-tabs';
 import '../tabs/tabs.css';
 import './area-page.css';
 import './page-header.css';
@@ -75,6 +76,7 @@ function useStickyHeader() {
  */
 export function PageHeader({ breadcrumbs, title, titleAfter, actions, bottomBar, tabs, selectedTabId, tabsLabel, navigate, testId }: PageHeaderProps) {
   const { headerRef, sentinelRef, isStuck } = useStickyHeader();
+  const tabsRef = useSelectedTabInView(selectedTabId);
   const hasTabs = tabs !== undefined && tabs.length > 0;
   return (
     <>
@@ -108,7 +110,7 @@ export function PageHeader({ breadcrumbs, title, titleAfter, actions, bottomBar,
             </div>
             {hasTabs && (
               <nav className="ui-page-header__tabs" aria-label={tabsLabel ?? 'Visões da página'}>
-                <div className="ui-tabs__list">
+                <div className="ui-tabs__list" ref={tabsRef}>
                   {tabs.map((tab) => {
                     const isSelected = tab.id === selectedTabId;
                     const onClick = linkHandler(tab.href, navigate);
