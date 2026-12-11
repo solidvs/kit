@@ -11,8 +11,22 @@ rule needs a reason in its pull request.
   title, not a crumb), one `h1` title, an optional status lozenge right after it (`titleAfter`) and
   the page actions at the end of the title row, primary last. No "Voltar" button: the breadcrumb is
   the way back.
-- **Views of one subject are tabs** (`PageHeader.tabs`, `AreaPage.tabs`), each a route. A different
-  subject or task is another item of the side nav, never a tab.
+- **Views of one subject are tabs** (`PageHeader.tabs`, `AreaPage.tabs`), each a route.
+
+## 1a. Side nav and tabs
+
+- **The side nav has only loose items**: no section headings and no parent that opens and closes.
+  Screens that belong together are **one item**, and its page shows them as tabs under the title
+  (`PageHeader.tabs`), each tab a route. Every page of the item repeats the same title (the item's
+  name) and the same tabs; the selected tab says which screen it is.
+- **One level of tabs.** A screen that had tabs of its own gives them to the item, named in full
+  ("Performance por UF", "Log de acessos"); never tabs inside a tab.
+- **Every register of a system is a tab of one item "Cadastros"** (`RegisterIcon`), in every
+  system, even when the person sees a single register. The system's own settings (parameters,
+  routines) are not registers: they are tabs of "Administração".
+- A tab shows only to whom may use it; an item whose tabs are all hidden is not in the side nav.
+- The page of one record opened from a tab (a customer, a person) has no item tabs: its breadcrumbs
+  start with the item and the tab ("Cadastros › Clientes"), and the item stays selected.
 - **Page gutter** comes from `Page` (24 px top, 32 px sides, 16 px on a phone). `width="narrow"`
   (864 px) for a form alone, `wide` (1296 px) for a record, `full` for tables and boards.
 - **The page of one record** uses `DetailLayout`: what the person does with it (forms, lists,
