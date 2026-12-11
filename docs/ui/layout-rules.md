@@ -12,6 +12,21 @@ rule needs a reason in its pull request.
   the page actions at the end of the title row, primary last. No "Voltar" button: the breadcrumb is
   the way back.
 - **Views of one subject are tabs** (`PageHeader.tabs`, `AreaPage.tabs`), each a route.
+- **The same header on every screen** (Jira pattern), top to bottom: breadcrumbs (14 px,
+  `text.muted`, no icon), the `h1`, the item's tabs, a 1 px line across the whole content area, then
+  the page's `FilterBar` (`bottomBar`). A root page (Início) has no breadcrumbs and its title stays at
+  the same height as every other title.
+- **The header is fixed**: inside `Page` it stays at the top of the content area while only the
+  content scrolls, and a `DynamicTable`'s header sticks right under it. Once the content scrolls
+  under the header, a line closes it below the filter bar too. On a phone (640 px or less) header and
+  table header scroll with the page, so the content keeps the screen.
+- **Page actions, in this order**, at the end of the title row: plain buttons ("Minhas notas"), menu
+  buttons with a chevron ("Classificar por"), the view switch (`SegmentedControl`), the primary
+  action if the page has one, and `MoreActions` ("…", "Mais ações") always last, holding the less
+  used actions. When narrow they wrap onto more lines; they never run off the page.
+- **Tabs or segmented control**: screens that are routes (each with its own address) are tabs.
+  A `SegmentedControl` only switches how the same list is shown, or filters it with two to four
+  options; it never leads to another screen. On a phone the tabs scroll sideways, never cut.
 
 ## 1a. Side nav and tabs
 
@@ -90,9 +105,20 @@ rule needs a reason in its pull request.
 - **Empty is an `EmptyState`** (icon, what is empty, what to do), never a bare sentence.
 - **Loading is a `Spinner`** where the content will appear (`LoadingState` for a page or section,
   `isLoading` on a table, `Skeleton` when the shape is known), never the word "Carregando…" alone.
-- **Filters sit on one row above the table**, in compact controls of the same height, labels hidden
-  only when the placeholder says what the control filters; the primary filter action, if any, at the
-  end of the row.
+- **Filters are a `FilterBar` in the `PageHeader`** (`bottomBar`), never a row of fields built by the
+  screen. Every control of the bar is 32 px tall. Order: the `SegmentedControl` (only when the list
+  has two real modes), the `SearchField`, the `FilterButton`s, "Mais" (`more`, the filters not shown
+  until the person adds them), a divider, "Redefinir" (only while a filter or the search is applied),
+  then the end actions.
+- **A filter applies as it is chosen**: no "Filtrar" button. `SearchField` searches a moment after
+  typing stops (`searchOn="enter"` for a heavy query), with the magnifier inside at the end and the
+  placeholder saying what it searches ("Pesquisar notas").
+- **A filter is a `FilterButton`**, never a `Select` or a field in the bar: label and chevron, its
+  choice in a popover (`multi` checkboxes with a search from 9 options, `single`, `period` with
+  "De" and "Até", or `custom` fields with "Aplicar"). Once applied it shows the value in the selected
+  look: "Status: Aberto" for one, "Status (2)" for more.
+- **Filters live in the address** when the list can be linked to: "Redefinir" and the browser's
+  back button then do what the person expects.
 
 ## 7. Messages
 

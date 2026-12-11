@@ -170,3 +170,28 @@
 .ui-dropdown__header {
   padding: var(--ui-space-12) var(--ui-space-16) var(--ui-space-6);
 }
+
+/* Check box of a `DropdownItemCheckbox`, drawn as the kit's checkbox (16 px box, 2 px border). */
+.ui-dropdown__check {
+  display: block;
+  overflow: hidden;
+}
+.ui-dropdown__check-box {
+  fill: var(--ui-bg-input);
+  stroke: var(--ui-border-input);
+  stroke-width: 2;
+}
+.ui-dropdown__check-mark {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ui-dropdown__item[data-checked] .ui-dropdown__check-box {
+  fill: var(--ui-bg-selected-strong);
+  stroke: var(--ui-bg-selected-strong);
+}
+.ui-dropdown__item[data-checked] .ui-dropdown__check-mark {
+  stroke: var(--ui-icon-inverse);
+}

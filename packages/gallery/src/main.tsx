@@ -30,6 +30,7 @@ import { createRoot } from 'react-dom/client';
 
 import { FORM_SECTIONS, RecordDemo } from './sections-forms';
 import { MORE_SECTIONS } from './sections-more';
+import { PAGE_SECTIONS } from './sections-page';
 
 /*
  * The gallery renders every export of the UI package with fixed data, one section per URL
@@ -314,6 +315,7 @@ const SECTIONS: Record<string, () => ReactNode> = {
   ),
   ...FORM_SECTIONS,
   ...MORE_SECTIONS,
+  ...PAGE_SECTIONS,
   shell: () => (
     <Shell>
       <ProjectDemo />

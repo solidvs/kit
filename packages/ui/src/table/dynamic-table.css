@@ -9,6 +9,9 @@
 
 .ui-dynamic-table__scroll {
   position: relative;
+}
+/* Only a table wider than its box scrolls sideways; its header then stays inside the box. */
+.ui-dynamic-table__scroll--overflow {
   overflow-x: auto;
 }
 
@@ -21,8 +24,13 @@
   opacity: var(--ui-opacity-loading);
 }
 
+/* The header stays fixed under the page header while the page scrolls the rows under it. */
 .ui-dynamic-table__head {
+  position: sticky;
+  z-index: 1;
+  top: var(--ui-page-header-height, 0px);
   box-sizing: border-box;
+  background-color: var(--ui-surface);
   block-size: 36px;
   padding: var(--ui-space-4) var(--ui-space-8);
   border-block-end: 2px solid var(--ui-border);
@@ -31,6 +39,20 @@
   font-weight: var(--ui-font-weight-semibold);
   white-space: nowrap;
   vertical-align: bottom;
+}
+
+/* A collapsed border belongs to the table and stays behind when the header sticks: it keeps its room
+   but is transparent, and the cell draws the same 2 px line in its place, which moves with it. */
+.ui-dynamic-table__head {
+  border-block-end-color: transparent;
+}
+.ui-dynamic-table__head::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -2px;
+  border-block-end: 2px solid var(--ui-border);
+  pointer-events: none;
 }
 
 .ui-dynamic-table__sort {
@@ -145,4 +167,15 @@
 .ui-dynamic-table__head-label {
   display: inline-block;
   padding-block: var(--ui-space-2);
+}
+
+/* Inside a box that scrolls sideways the header cannot follow the page; on a phone the page header
+   scrolls away, and so does the table header. */
+.ui-dynamic-table__scroll--overflow .ui-dynamic-table__head {
+  position: relative;
+}
+@media (max-width: 640px) {
+  .ui-dynamic-table__head {
+    position: relative;
+  }
 }

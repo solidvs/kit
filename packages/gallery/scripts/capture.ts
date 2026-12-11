@@ -150,6 +150,39 @@ const SHOTS: Shot[] = [
     section: 'shell',
     act: (page) => page.getByRole('textbox', { name: 'Pesquisar' }).focus(),
   },
+  { name: 'page-header', section: 'page-header' },
+  {
+    name: 'page-header-scrolled',
+    section: 'page-header',
+    act: (page) => page.locator('main').evaluate((main) => main.scrollTo(0, 500)),
+  },
+  {
+    name: 'page-header-filter-open',
+    section: 'page-header',
+    act: async (page) => {
+      await page.getByRole('button', { name: 'Situação' }).click();
+      await page.getByRole('checkbox').first().waitFor();
+    },
+  },
+  {
+    name: 'page-header-period-open',
+    section: 'page-header',
+    act: async (page) => {
+      await page.getByRole('button', { name: 'Emissão' }).click();
+      await page.getByRole('button', { name: 'Aplicar' }).waitFor();
+    },
+  },
+  {
+    name: 'page-header-more-open',
+    section: 'page-header',
+    act: async (page) => {
+      await page.getByRole('button', { name: 'Mais', exact: true }).click();
+      await page.getByRole('menuitemcheckbox').first().waitFor();
+    },
+  },
+  { name: 'page-header-filtered', section: 'page-header-filtered' },
+  { name: 'page-header-tabs', section: 'page-header-tabs' },
+  { name: 'page-header-root', section: 'page-header-root' },
 ];
 
 async function main() {

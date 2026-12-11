@@ -1,4 +1,4 @@
-import { useMemo, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 
 import { Button } from '../button/Button';
 import { createIcon } from '../icons/Icon';
@@ -51,6 +51,30 @@ export type DynamicTableProps<Row> = {
   totalCount?: number;
   testId?: string;
 };
+
+/**
+ * Whether the table is wider than its box. Only then the box scrolls sideways: a box that scrolls
+ * would hold the sticky header inside it, so a table that fits keeps its header fixed under the page
+ * header while the page scrolls.
+ */
+function useOverflow() {
+  const boxRef = useRef<HTMLDivElement>(null);
+  const tableRef = useRef<HTMLTableElement>(null);
+  const [overflows, setOverflows] = useState(false);
+  useEffect(() => {
+    const box = boxRef.current;
+    const table = tableRef.current;
+    if (!box || !table || typeof ResizeObserver === 'undefined') return undefined;
+    // The table's own width, not its scroll width: a sort button's negative margin must not count.
+    const check = () => setOverflows(table.getBoundingClientRect().width > box.clientWidth + 1);
+    const observer = new ResizeObserver(check);
+    observer.observe(box);
+    observer.observe(table);
+    check();
+    return () => observer.disconnect();
+  }, []);
+  return { boxRef, tableRef, overflows };
+}
 
 function compare(a: string | number | null, b: string | number | null): number {
   if (a === b) return 0;
@@ -112,13 +136,18 @@ export function DynamicTable<Row>({
     }
   };
 
+  const { boxRef, tableRef, overflows } = useOverflow();
   const isEmpty = rows.length === 0 && !isLoading;
   const count = totalCount ?? rows.length;
 
   return (
     <div className="ui-dynamic-table" data-testid={testId}>
-      <div className={`ui-dynamic-table__scroll${isLoading ? ' ui-dynamic-table__scroll--loading' : ''}`} aria-busy={isLoading || undefined}>
-        <table className="ui-dynamic-table__table" aria-label={label}>
+      <div
+        ref={boxRef}
+        className={`ui-dynamic-table__scroll${isLoading ? ' ui-dynamic-table__scroll--loading' : ''}${overflows ? ' ui-dynamic-table__scroll--overflow' : ''}`}
+        aria-busy={isLoading || undefined}
+      >
+        <table ref={tableRef} className="ui-dynamic-table__table" aria-label={label}>
           <thead>
             <tr>
               {columns.map((column) => {

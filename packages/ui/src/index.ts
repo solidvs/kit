@@ -18,11 +18,13 @@ export { Tooltip, TooltipGroup, type TooltipProps } from './tooltip/Tooltip';
 export {
   DropdownMenu,
   DropdownItem,
+  DropdownItemCheckbox,
   DropdownItemRadio,
   DropdownItemRadioGroup,
   DropdownLinkItem,
   DropdownSeparator,
   DropdownHeader,
+  type DropdownItemCheckboxProps,
   type DropdownItemProps,
   type DropdownLinkItemProps,
   type DropdownItemRadioGroupProps,
@@ -30,6 +32,11 @@ export {
   type DropdownMenuProps,
   type DropdownPlacement,
 } from './menu/DropdownMenu';
+export { MoreActions, type MoreActionsProps } from './menu/MoreActions';
+export { FilterBar, type FilterBarProps, type MoreFilter } from './filters/FilterBar';
+export { FilterButton, type FilterButtonProps, type FilterOption, type FilterPeriod } from './filters/FilterButton';
+export { SearchField, type SearchFieldProps } from './filters/SearchField';
+export { SegmentedControl, type SegmentedControlProps, type SegmentedOption } from './filters/SegmentedControl';
 export { Tabs, TabList, Tab, TabPanel, type TabsProps, type TabListProps, type TabProps, type TabPanelProps } from './tabs/Tabs';
 export { Breadcrumbs, BreadcrumbsItem, type BreadcrumbsProps, type BreadcrumbsItemProps } from './breadcrumbs/Breadcrumbs';
 export { Textfield, type TextfieldProps } from './textfield/Textfield';

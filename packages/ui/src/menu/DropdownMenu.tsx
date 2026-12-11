@@ -169,6 +169,37 @@ export function DropdownItemRadio({ value, children, isDisabled = false }: Dropd
   );
 }
 
+export type DropdownItemCheckboxProps = {
+  isChecked: boolean;
+  onChange: (isChecked: boolean) => void;
+  children: ReactNode;
+  isDisabled?: boolean;
+};
+
+/** An option that is on or off, with a check box; the menu stays open, so several can be set. */
+export function DropdownItemCheckbox({ isChecked, onChange, children, isDisabled = false }: DropdownItemCheckboxProps) {
+  return (
+    <Menu.CheckboxItem
+      className="ui-dropdown__item ui-dropdown__item--checkbox"
+      checked={isChecked}
+      onCheckedChange={(checked) => onChange(checked)}
+      disabled={isDisabled}
+      closeOnClick={false}
+    >
+      <ItemContent
+        before={
+          <svg className="ui-dropdown__check" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect className="ui-dropdown__check-box" x="5" y="5" width="14" height="14" rx="3" />
+            <path className="ui-dropdown__check-mark" d="M8.5 12.25L11 14.75L15.5 9.75" />
+          </svg>
+        }
+      >
+        {children}
+      </ItemContent>
+    </Menu.CheckboxItem>
+  );
+}
+
 export type DropdownLinkItemProps = {
   href: string;
   children: ReactNode;
