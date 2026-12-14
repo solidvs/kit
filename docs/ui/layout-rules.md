@@ -122,7 +122,10 @@ rule needs a reason in its pull request.
   choice in a popover (`multi` checkboxes and `single` options, both with a search from 9 options,
   `text` for one typed value such as a number or a code, `period` with "De" and "Até", or `custom`
   fields, such as a range, with "Aplicar"). Once applied it shows the value in the selected
-  look: "Status: Aberto" for one, "Status (2)" for more.
+  look: "Status: Aberto" for one, "Status (2)" for more. A filter that always has a value, such
+  as the month of a list read month by month, is a `single` with `isRequired`: no "Limpar", and
+  the button shows the value ("Mês: Dezembro") without the selected look; "Redefinir" takes it
+  back to its default.
 - **Filters live in the address** when the list can be linked to: "Redefinir" and the browser's
   back button then do what the person expects.
 

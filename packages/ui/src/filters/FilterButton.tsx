@@ -54,6 +54,11 @@ export type FilterButtonProps = CommonProps &
         onChange: (value: string) => void;
         /** Type to filter the options. On by default from 9 options up. */
         isSearchable?: boolean;
+        /**
+         * Always has a value, such as the month of a list read month by month: no "Limpar", and the
+         * button shows the value ("Mês: Dezembro") without the selected look.
+         */
+        isRequired?: boolean;
       }
     | {
         /**
@@ -115,7 +120,7 @@ function buttonText(props: FilterButtonProps): { text: string; isApplied: boolea
     case 'single': {
       if (!props.value) return { text: label, isApplied: false };
       const one = props.options.find((option) => option.value === props.value);
-      return { text: `${label}: ${one?.label ?? props.value}`, isApplied: true };
+      return { text: `${label}: ${one?.label ?? props.value}`, isApplied: !props.isRequired };
     }
     case 'period': {
       const text = periodText(props.value);
@@ -183,7 +188,21 @@ function MultiContent({ label, options, value, onChange, isSearchable }: { label
   );
 }
 
-function SingleContent({ label, options, value, onChoose, isSearchable }: { label: string; options: FilterOption[]; value: string; onChoose: (value: string) => void; isSearchable?: boolean | undefined }) {
+function SingleContent({
+  label,
+  options,
+  value,
+  onChoose,
+  isSearchable,
+  isRequired,
+}: {
+  label: string;
+  options: FilterOption[];
+  value: string;
+  onChoose: (value: string) => void;
+  isSearchable?: boolean | undefined;
+  isRequired?: boolean | undefined;
+}) {
   const { searchable, search, setSearch, shown } = useOptionSearch(options, isSearchable);
   return (
     <>
@@ -196,7 +215,7 @@ function SingleContent({ label, options, value, onChoose, isSearchable }: { labe
           onChange={onChoose}
         />
         {shown.length === 0 && <p className="ui-filter-popover__empty">Nenhuma opção encontrada</p>}
-        {value && (
+        {value && !isRequired && (
           <div className="ui-filter-popover__footer">
             <Button appearance="subtle" onClick={() => onChoose('')}>
               Limpar
@@ -327,6 +346,7 @@ export function FilterButton(props: FilterButtonProps) {
           options={props.options}
           value={props.value}
           isSearchable={props.isSearchable}
+          isRequired={props.isRequired}
           onChoose={(next) => {
             props.onChange(next);
             setOpen(false);
