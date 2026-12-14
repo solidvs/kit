@@ -5,7 +5,7 @@ import { Button } from '../button/Button';
 import { Checkbox, CheckboxGroup } from '../checkbox/Checkbox';
 import { DatePicker } from '../date-picker/DatePicker';
 import { isoToBr } from '../date-picker/date';
-import { Field } from '../field/Field';
+import { Field, type FieldWidth } from '../field/Field';
 import { createIcon } from '../icons/Icon';
 import { RadioGroup } from '../radio/Radio';
 import { Textfield } from '../textfield/Textfield';
@@ -52,6 +52,23 @@ export type FilterButtonProps = CommonProps &
         /** The chosen option, or empty for none. */
         value: string;
         onChange: (value: string) => void;
+        /** Type to filter the options. On by default from 9 options up. */
+        isSearchable?: boolean;
+      }
+    | {
+        /**
+         * One typed value (a number, a code, a name): a field in the popover, applied with "Aplicar"
+         * or Enter. The button shows it once applied ("Nota: 104500").
+         */
+        type: 'text';
+        value: string;
+        onChange: (value: string) => void;
+        maxLength?: number;
+        inputMode?: 'text' | 'numeric' | 'decimal';
+        /** Cleans what is typed, such as keeping digits only. */
+        clean?: (value: string) => string;
+        /** Width of the field in the popover. Default `small`. */
+        width?: FieldWidth;
       }
     | {
         /** A period: start and end dates, applied with "Aplicar". */
@@ -104,38 +121,50 @@ function buttonText(props: FilterButtonProps): { text: string; isApplied: boolea
       const text = periodText(props.value);
       return text ? { text: `${label}: ${text}`, isApplied: true } : { text: label, isApplied: false };
     }
+    case 'text':
+      return props.value ? { text: `${label}: ${props.value}`, isApplied: true } : { text: label, isApplied: false };
     case 'custom':
       return { text: props.isApplied && props.summary ? `${label}: ${props.summary}` : label, isApplied: props.isApplied };
   }
 }
 
-function MultiContent({ label, options, value, onChange, isSearchable }: { label: string; options: FilterOption[]; value: string[]; onChange: (value: string[]) => void; isSearchable?: boolean | undefined }) {
+/** The options matching what was typed in the popover's search box, when the filter has one. */
+function useOptionSearch(options: FilterOption[], isSearchable: boolean | undefined) {
   const [search, setSearch] = useState('');
   const searchable = isSearchable ?? options.length >= SEARCH_FROM;
   const shown = useMemo(() => {
     const term = search.trim().toLocaleLowerCase('pt-BR');
     return term ? options.filter((option) => option.label.toLocaleLowerCase('pt-BR').includes(term)) : options;
   }, [options, search]);
+  return { searchable, search, setSearch, shown };
+}
+
+function OptionSearchBox({ label, value, onChange }: { label: string; value: string; onChange: (value: string) => void }) {
+  return (
+    <div className="ui-filter-popover__search">
+      <Textfield
+        isCompact
+        autoFocus
+        value={value}
+        placeholder={`Pesquisar ${label.toLocaleLowerCase('pt-BR')}`}
+        aria-label={`Pesquisar opções de ${label}`}
+        autoComplete="off"
+        onChange={(event) => onChange(event.target.value)}
+        elemAfterInput={
+          <span className="ui-search-field__icon">
+            <SearchIcon label="" />
+          </span>
+        }
+      />
+    </div>
+  );
+}
+
+function MultiContent({ label, options, value, onChange, isSearchable }: { label: string; options: FilterOption[]; value: string[]; onChange: (value: string[]) => void; isSearchable?: boolean | undefined }) {
+  const { searchable, search, setSearch, shown } = useOptionSearch(options, isSearchable);
   return (
     <>
-      {searchable && (
-        <div className="ui-filter-popover__search">
-          <Textfield
-            isCompact
-            autoFocus
-            value={search}
-            placeholder={`Pesquisar ${label.toLocaleLowerCase('pt-BR')}`}
-            aria-label={`Pesquisar opções de ${label}`}
-            autoComplete="off"
-            onChange={(event) => setSearch(event.target.value)}
-            elemAfterInput={
-              <span className="ui-search-field__icon">
-                <SearchIcon label="" />
-              </span>
-            }
-          />
-        </div>
-      )}
+      {searchable && <OptionSearchBox label={label} value={search} onChange={setSearch} />}
       <div className="ui-filter-popover__list">
         <CheckboxGroup label={label}>
           {shown.map((option) => (
@@ -149,6 +178,31 @@ function MultiContent({ label, options, value, onChange, isSearchable }: { label
           ))}
         </CheckboxGroup>
         {shown.length === 0 && <p className="ui-filter-popover__empty">Nenhuma opção encontrada</p>}
+      </div>
+    </>
+  );
+}
+
+function SingleContent({ label, options, value, onChoose, isSearchable }: { label: string; options: FilterOption[]; value: string; onChoose: (value: string) => void; isSearchable?: boolean | undefined }) {
+  const { searchable, search, setSearch, shown } = useOptionSearch(options, isSearchable);
+  return (
+    <>
+      {searchable && <OptionSearchBox label={label} value={search} onChange={setSearch} />}
+      <div className="ui-filter-popover__list">
+        <RadioGroup
+          label={label}
+          options={shown.map((option) => ({ value: option.value, label: option.label, ...(option.description ? { description: option.description } : {}) }))}
+          value={value}
+          onChange={onChoose}
+        />
+        {shown.length === 0 && <p className="ui-filter-popover__empty">Nenhuma opção encontrada</p>}
+        {value && (
+          <div className="ui-filter-popover__footer">
+            <Button appearance="subtle" onClick={() => onChoose('')}>
+              Limpar
+            </Button>
+          </div>
+        )}
       </div>
     </>
   );
@@ -173,6 +227,49 @@ function PeriodContent({ value, onApply, minDate, maxDate }: { value: FilterPeri
         </Field>
       </div>
       <PopoverFooter onClear={value.from || value.to ? () => onApply({ from: '', to: '' }) : undefined} />
+    </form>
+  );
+}
+
+function TextContent({
+  label,
+  value,
+  onApply,
+  maxLength,
+  inputMode,
+  clean = (text) => text,
+  width = 'small',
+}: {
+  label: string;
+  value: string;
+  onApply: (value: string) => void;
+  maxLength?: number | undefined;
+  inputMode?: 'text' | 'numeric' | 'decimal' | undefined;
+  clean?: ((value: string) => string) | undefined;
+  width?: FieldWidth | undefined;
+}) {
+  const [draft, setDraft] = useState(value);
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    event.stopPropagation();
+    onApply(draft.trim());
+  };
+  return (
+    <form className="ui-filter-popover__form" onSubmit={submit}>
+      <div className="ui-filter-popover__fields">
+        <Field label={label} width={width}>
+          <Textfield
+            isCompact
+            autoFocus
+            autoComplete="off"
+            value={draft}
+            {...(maxLength !== undefined ? { maxLength } : {})}
+            {...(inputMode !== undefined ? { inputMode } : {})}
+            onChange={(event) => setDraft(clean(event.target.value))}
+          />
+        </Field>
+      </div>
+      <PopoverFooter onClear={value ? () => onApply('') : undefined} />
     </form>
   );
 }
@@ -225,30 +322,32 @@ export function FilterButton(props: FilterButtonProps) {
       break;
     case 'single':
       content = (
-        <div className="ui-filter-popover__list">
-          <RadioGroup
-            label={label}
-            options={props.options.map((option) => ({ value: option.value, label: option.label, ...(option.description ? { description: option.description } : {}) }))}
-            value={props.value}
-            onChange={(next) => {
-              props.onChange(next);
-              setOpen(false);
-            }}
-          />
-          {props.value && (
-            <div className="ui-filter-popover__footer">
-              <Button
-                appearance="subtle"
-                onClick={() => {
-                  props.onChange('');
-                  setOpen(false);
-                }}
-              >
-                Limpar
-              </Button>
-            </div>
-          )}
-        </div>
+        <SingleContent
+          label={label}
+          options={props.options}
+          value={props.value}
+          isSearchable={props.isSearchable}
+          onChoose={(next) => {
+            props.onChange(next);
+            setOpen(false);
+          }}
+        />
+      );
+      break;
+    case 'text':
+      content = (
+        <TextContent
+          label={label}
+          value={props.value}
+          maxLength={props.maxLength}
+          inputMode={props.inputMode}
+          clean={props.clean}
+          width={props.width}
+          onApply={(next) => {
+            props.onChange(next);
+            setOpen(false);
+          }}
+        />
       );
       break;
     case 'period':

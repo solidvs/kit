@@ -119,8 +119,9 @@ rule needs a reason in its pull request.
   typing stops (`searchOn="enter"` for a heavy query), with the magnifier inside at the end and the
   placeholder saying what it searches ("Pesquisar notas").
 - **A filter is a `FilterButton`**, never a `Select` or a field in the bar: label and chevron, its
-  choice in a popover (`multi` checkboxes with a search from 9 options, `single`, `period` with
-  "De" and "Até", or `custom` fields with "Aplicar"). Once applied it shows the value in the selected
+  choice in a popover (`multi` checkboxes and `single` options, both with a search from 9 options,
+  `text` for one typed value such as a number or a code, `period` with "De" and "Até", or `custom`
+  fields, such as a range, with "Aplicar"). Once applied it shows the value in the selected
   look: "Status: Aberto" for one, "Status (2)" for more.
 - **Filters live in the address** when the list can be linked to: "Redefinir" and the browser's
   back button then do what the person expects.
