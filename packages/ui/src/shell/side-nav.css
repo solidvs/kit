@@ -170,18 +170,28 @@
 }
 
 /*
- * Resource row: the label is a link to the resource's home; the icon slot is a separate button that
- * opens and closes the areas. On hover the icon gives way to the chevron, as in an expandable row.
+ * Resource row: the label is a link to the resource's home; the icon stays before the label and the
+ * chevron at the end of the row, always shown, is a separate button that opens and closes the areas.
+ * Closed it points right; open it turns to point down.
  */
-.ui-nav-row__toggle {
+.ui-nav-row__end {
   position: relative;
   display: flex;
-  box-sizing: border-box;
-  grid-column: 1;
+  grid-column: 3;
   grid-row: 1;
-  justify-self: end;
+  align-items: center;
+  gap: var(--ui-space-2);
+  padding-right: var(--ui-space-4);
+}
+.ui-nav-row__end .ui-nav-row__actions {
+  padding-right: 0;
+}
+.ui-nav-row__toggle {
+  display: flex;
+  box-sizing: border-box;
   width: 24px;
   height: 24px;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   margin: 0;
@@ -191,9 +201,13 @@
   background-color: transparent;
   color: var(--ui-text-muted);
   cursor: pointer;
+  transition:
+    background-color var(--ui-duration-50) var(--ui-easing-out),
+    color var(--ui-duration-50) var(--ui-easing-out);
 }
 .ui-nav-row__toggle:hover {
   background-color: var(--ui-surface-hover);
+  color: var(--ui-text);
 }
 .ui-nav-row__toggle:active {
   background-color: var(--ui-surface-active);
@@ -202,18 +216,18 @@
   outline: var(--ui-border-width-focus) solid var(--ui-border-focused);
   outline-offset: 0;
 }
-.ui-nav-row--resource:hover .ui-nav-row__toggle[data-panel-open] .ui-nav-row__chevron--open,
-.ui-nav-row--resource:hover .ui-nav-row__toggle:not([data-panel-open]) .ui-nav-row__chevron--closed,
-.ui-nav-row__toggle:focus-visible[data-panel-open] .ui-nav-row__chevron--open,
-.ui-nav-row__toggle:focus-visible:not([data-panel-open]) .ui-nav-row__chevron--closed {
+.ui-nav-row__disclosure {
   display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--ui-duration-150) var(--ui-easing-out);
 }
-.ui-nav-row__toggle:focus-visible .ui-nav-row__icon {
-  display: none;
+.ui-nav-row__toggle[data-panel-open] .ui-nav-row__disclosure {
+  transform: rotate(90deg);
 }
 
 /* The resource that holds the current page reads in the full text color. */
 .ui-nav-row--current .ui-nav-row__main,
-.ui-nav-row--current .ui-nav-row__toggle {
+.ui-nav-row--current .ui-nav-row__before {
   color: var(--ui-text);
 }

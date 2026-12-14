@@ -3,6 +3,7 @@ import {
   useCallback,
   useEffect,
   useId,
+  useMemo,
   useRef,
   useState,
   useSyncExternalStore,
@@ -24,12 +25,21 @@ import {
   SearchIcon,
   SettingsIcon,
   ShowMoreHorizontalIcon,
-  ThemeIcon,
 } from '../icons';
-import { DropdownItemRadio, DropdownItemRadioGroup, DropdownMenu, type DropdownTriggerProps } from '../menu/DropdownMenu';
+import {
+  DropdownHeader,
+  DropdownItem,
+  DropdownItemRadio,
+  DropdownItemRadioGroup,
+  DropdownLinkItem,
+  DropdownMenu,
+  DropdownSeparator,
+  type DropdownTriggerProps,
+} from '../menu/DropdownMenu';
 import { ProjectMark } from '../project-mark/ProjectMark';
 import { useColorMode, type ColorMode } from '../theme/PlatformProvider';
 import { Tooltip, TooltipGroup } from '../tooltip/Tooltip';
+import { SystemContext } from './system';
 import './app-shell.css';
 
 export type AppShellProps = {
@@ -46,11 +56,29 @@ export type AppShellProps = {
   sideNavFooter?: ReactNode;
   /** Home of the system, target of the logo. */
   homeHref?: string;
+  /** Shows "Criar" in the top nav. */
   onCreate?: () => void;
+  /** Shows the search field; without it there is no search in the top nav. */
   onSearch?: () => void;
+  /** Shows the app switcher button. */
+  onAppSwitch?: () => void;
+  /** Shows the notifications button; `notificationCount` is its badge. */
+  onNotifications?: () => void;
   notificationCount?: number;
+  /** The person signed in: the avatar opens their menu (name, e-mail, theme, help, sign out). */
   userName: string;
-  /** Rendered only for administrators. */
+  userEmail?: string;
+  /** "Sair" in the profile menu. */
+  onSignOut?: () => void;
+  /**
+   * Help item of the profile menu, opened in a new tab; drawn only with `helpHref`. The system
+   * passes the address (from its configuration) and, when it is not plain help, the label
+   * (e.g. "Abrir chamado").
+   */
+  helpHref?: string;
+  /** Label of the help item. Default "Ajuda". */
+  helpLabel?: string;
+  /** Rendered only for administrators, and only with `onSettings`. */
   showSettings?: boolean;
   onSettings?: () => void;
   children: ReactNode;
@@ -61,6 +89,7 @@ const COLOR_MODES = Object.keys(COLOR_MODE_LABELS) as ColorMode[];
 
 const SidebarCollapseIcon = createIcon('SidebarCollapse', 'SidebarCollapseIcon');
 const SidebarExpandIcon = createIcon('SidebarExpand', 'SidebarExpandIcon');
+const SignOutIcon = createIcon('ArrowRight', 'SignOutIcon');
 
 /** Wide screens keep the side nav beside the content; narrower ones open it over the content. */
 const WIDE_QUERY = '(min-width: 1024px)';
@@ -97,8 +126,14 @@ export function AppShell({
   homeHref = '/',
   onCreate,
   onSearch,
+  onAppSwitch,
+  onNotifications,
   notificationCount = 0,
   userName,
+  userEmail,
+  onSignOut,
+  helpHref,
+  helpLabel = 'Ajuda',
   showSettings = false,
   onSettings,
   children,
@@ -150,120 +185,137 @@ export function AppShell({
 
   const toggleLabel = sideNavVisible ? 'Recolher barra lateral' : 'Expandir barra lateral';
 
-  const endItems = (
-    <div role="list" className="ui-topnav__actions">
-      <div role="listitem" className="ui-topnav__action ui-topnav__action--notifications">
-        <Tooltip content="Notificações">
-          <IconButton
-            icon={NotificationIcon}
-            label={notificationCount > 0 ? `Notificações (${notificationCount})` : 'Notificações'}
-            appearance="subtle"
-          />
-        </Tooltip>
-        {notificationCount > 0 && (
-          <div className="ui-topnav__badge" aria-hidden="true">
-            <Badge appearance="important">{notificationCount}</Badge>
-          </div>
-        )}
-      </div>
-      <div role="listitem" className="ui-topnav__action">
-        <Tooltip content="Ajuda">
-          <IconButton icon={QuestionCircleIcon} label="Ajuda" appearance="subtle" />
-        </Tooltip>
-      </div>
-      {showSettings && (
+  // Only buttons that do something are drawn: each one depends on its handler.
+  const secondaryItems = (
+    <>
+      {onNotifications && (
+        <div role="listitem" className="ui-topnav__action ui-topnav__action--notifications">
+          <Tooltip content="Notificações">
+            <IconButton
+              icon={NotificationIcon}
+              label={notificationCount > 0 ? `Notificações (${notificationCount})` : 'Notificações'}
+              appearance="subtle"
+              onClick={onNotifications}
+            />
+          </Tooltip>
+          {notificationCount > 0 && (
+            <div className="ui-topnav__badge" aria-hidden="true">
+              <Badge appearance="important">{notificationCount}</Badge>
+            </div>
+          )}
+        </div>
+      )}
+      {showSettings && onSettings && (
         <div role="listitem" className="ui-topnav__action">
           <Tooltip content="Configurações">
-            <IconButton icon={SettingsIcon} label="Configurações" appearance="subtle" {...(onSettings ? { onClick: onSettings } : {})} />
+            <IconButton icon={SettingsIcon} label="Configurações" appearance="subtle" onClick={onSettings} />
           </Tooltip>
         </div>
       )}
-      <div role="listitem" className="ui-topnav__action">
-        <ThemeMenu />
-      </div>
-      <div role="listitem" className="ui-topnav__action">
-        <Tooltip content={`Perfil de ${userName}`}>
-          <IconButton icon={ProfileAvatar} label={`Perfil de ${userName}`} appearance="subtle" />
-        </Tooltip>
-      </div>
-    </div>
+    </>
   );
+  const hasSecondary = Boolean(onNotifications) || (showSettings && Boolean(onSettings));
+
+  const system = useMemo(() => ({ name: systemName, homeHref }), [systemName, homeHref]);
 
   return (
-    <TooltipGroup>
-      <SkipLinks
-        links={[
-          { id: ids.top, label: 'Top Bar' },
-          ...(sideNavVisible ? [{ id: ids.side, label: 'Barra lateral' }] : []),
-          { id: ids.main, label: 'Main Content' },
-        ]}
-      />
-      <div
-        className="ui-shell"
-        data-layout={isWide ? 'wide' : 'narrow'}
-        data-side-nav={sideNavVisible ? 'expanded' : 'collapsed'}
-      >
-        <header id={ids.top} className="ui-topnav" tabIndex={-1}>
-          <div className="ui-topnav__start">
-            <Tooltip content={toggleLabel} shortcut={['Ctrl', '[']}>
-              <IconButton
-                ref={toggleRef}
-                icon={sideNavVisible ? SidebarCollapseIcon : SidebarExpandIcon}
-                label={toggleLabel}
-                appearance="subtle"
-                aria-expanded={sideNavVisible}
-                aria-controls={ids.side}
-                onClick={toggle}
-              />
-            </Tooltip>
-            <Tooltip content="Trocar de aplicação">
-              <IconButton icon={AppSwitcherIcon} label="Trocar de aplicação" appearance="subtle" />
-            </Tooltip>
-            <a className="ui-topnav__logo" href={homeHref} aria-label={`${systemName} — início`}>
-              <span className="ui-topnav__logo-inner">
-                <span className="ui-topnav__logo-full">
-                  <ProjectMark icon={systemIcon} size="small" />
-                  <span className="ui-topnav__system-name">{systemName}</span>
-                </span>
-                <span className="ui-topnav__logo-icon">
-                  <ProjectMark icon={systemIcon} size="small" />
-                </span>
-              </span>
-            </a>
-          </div>
-          <div className={`ui-topnav__middle${onCreate ? ' ui-topnav__middle--create' : ''}`}>
-            <SearchField {...(onSearch ? { onClick: onSearch } : {})} />
-            <span className="ui-topnav__search-compact">
-              <Tooltip content="Pesquisar">
-                <IconButton icon={SearchIcon} label="Pesquisar" appearance="subtle" {...(onSearch ? { onClick: onSearch } : {})} />
+    <SystemContext.Provider value={system}>
+      <TooltipGroup>
+        <SkipLinks
+          links={[
+            { id: ids.top, label: 'Top Bar' },
+            ...(sideNavVisible ? [{ id: ids.side, label: 'Barra lateral' }] : []),
+            { id: ids.main, label: 'Main Content' },
+          ]}
+        />
+        <div
+          className="ui-shell"
+          data-layout={isWide ? 'wide' : 'narrow'}
+          data-side-nav={sideNavVisible ? 'expanded' : 'collapsed'}
+        >
+          <header id={ids.top} className="ui-topnav" tabIndex={-1}>
+            <div className="ui-topnav__start">
+              <Tooltip content={toggleLabel} shortcut={['Ctrl', '[']}>
+                <IconButton
+                  ref={toggleRef}
+                  icon={sideNavVisible ? SidebarCollapseIcon : SidebarExpandIcon}
+                  label={toggleLabel}
+                  appearance="subtle"
+                  aria-expanded={sideNavVisible}
+                  aria-controls={ids.side}
+                  onClick={toggle}
+                />
               </Tooltip>
-            </span>
-            {onCreate && (
-              <Button appearance="primary" iconBefore={AddIcon} onClick={onCreate}>
-                Criar
-              </Button>
-            )}
-          </div>
-          <nav className="ui-topnav__end" aria-label="Ações">
-            {endItems}
-            <MoreActions>{endItems}</MoreActions>
-          </nav>
-        </header>
-
-        <nav id={ids.side} ref={navRef} className="ui-sidenav" aria-label="Barra lateral" tabIndex={-1}>
-          <div className="ui-sidenav__inner">
-            <div className="ui-sidenav__body">
-              <div className="ui-sidenav__content">{sideNav}</div>
+              {onAppSwitch && (
+                <Tooltip content="Trocar de aplicação">
+                  <IconButton icon={AppSwitcherIcon} label="Trocar de aplicação" appearance="subtle" onClick={onAppSwitch} />
+                </Tooltip>
+              )}
+              <a className="ui-topnav__logo" href={homeHref} aria-label={`${systemName} — início`}>
+                <span className="ui-topnav__logo-inner">
+                  <span className="ui-topnav__logo-full">
+                    <ProjectMark icon={systemIcon} size="small" />
+                    <span className="ui-topnav__system-name">{systemName}</span>
+                  </span>
+                  <span className="ui-topnav__logo-icon">
+                    <ProjectMark icon={systemIcon} size="small" />
+                  </span>
+                </span>
+              </a>
             </div>
-            <div className="ui-sidenav__footer">{sideNavFooter}</div>
-          </div>
-        </nav>
+            <div className={`ui-topnav__middle${onCreate ? ' ui-topnav__middle--create' : ''}`}>
+              {onSearch && (
+                <>
+                  <SearchField onClick={onSearch} />
+                  <span className="ui-topnav__search-compact">
+                    <Tooltip content="Pesquisar">
+                      <IconButton icon={SearchIcon} label="Pesquisar" appearance="subtle" onClick={onSearch} />
+                    </Tooltip>
+                  </span>
+                </>
+              )}
+              {onCreate && (
+                <Button appearance="primary" iconBefore={AddIcon} onClick={onCreate}>
+                  Criar
+                </Button>
+              )}
+            </div>
+            <nav className="ui-topnav__end" aria-label="Ações">
+              <div role="list" className="ui-topnav__actions">
+                {hasSecondary && (
+                  <div role="presentation" className="ui-topnav__secondary">
+                    {secondaryItems}
+                  </div>
+                )}
+                <div role="listitem" className="ui-topnav__action">
+                  <ProfileMenu userName={userName} {...(userEmail ? { userEmail } : {})} {...(helpHref ? { helpHref, helpLabel } : {})} {...(onSignOut ? { onSignOut } : {})} />
+                </div>
+              </div>
+              {hasSecondary && (
+                <MoreActions>
+                  <div role="list" className="ui-topnav__actions">
+                    {secondaryItems}
+                  </div>
+                </MoreActions>
+              )}
+            </nav>
+          </header>
 
-        <main id={ids.main} className="ui-shell__main" tabIndex={-1}>
-          {children}
-        </main>
-      </div>
-    </TooltipGroup>
+          <nav id={ids.side} ref={navRef} className="ui-sidenav" aria-label="Barra lateral" tabIndex={-1}>
+            <div className="ui-sidenav__inner">
+              <div className="ui-sidenav__body">
+                <div className="ui-sidenav__content">{sideNav}</div>
+              </div>
+              <div className="ui-sidenav__footer">{sideNavFooter}</div>
+            </div>
+          </nav>
+
+          <main id={ids.main} className="ui-shell__main" tabIndex={-1}>
+            {children}
+          </main>
+        </div>
+      </TooltipGroup>
+    </SystemContext.Provider>
   );
 }
 
@@ -321,8 +373,20 @@ function MoreActions({ children }: { children: ReactNode }) {
   );
 }
 
-function ThemeMenu() {
-  const { colorMode, resolvedColorMode, setColorMode } = useColorMode();
+function ProfileMenu({
+  userName,
+  userEmail,
+  helpHref,
+  helpLabel,
+  onSignOut,
+}: {
+  userName: string;
+  userEmail?: string;
+  helpHref?: string;
+  helpLabel?: string;
+  onSignOut?: () => void;
+}) {
+  const { colorMode, setColorMode } = useColorMode();
   return (
     <DropdownMenu
       placement="bottom-end"
@@ -331,20 +395,41 @@ function ThemeMenu() {
           {...(props as ButtonHTMLAttributes<HTMLButtonElement>)}
           ref={props.ref as Ref<HTMLButtonElement>}
           aria-pressed={undefined}
-          icon={ThemeIcon}
-          label="Tema"
+          icon={ProfileAvatar}
+          label={`Conta de ${userName}`}
           appearance="subtle"
           isSelected={isOpen}
         />
       )}
     >
-      <DropdownItemRadioGroup title={`Tema (atual: ${COLOR_MODE_LABELS[resolvedColorMode]})`} value={colorMode} onChange={setColorMode}>
+      <DropdownHeader>
+        <span className="ui-profile-menu__person">
+          <Avatar size="medium" name={userName} />
+          <span className="ui-profile-menu__identity">
+            <span className="ui-profile-menu__name">{userName}</span>
+            {userEmail && <span className="ui-profile-menu__email">{userEmail}</span>}
+          </span>
+        </span>
+      </DropdownHeader>
+      <DropdownSeparator />
+      <DropdownItemRadioGroup title="Tema" value={colorMode} onChange={setColorMode}>
         {COLOR_MODES.map((mode) => (
           <DropdownItemRadio key={mode} value={mode}>
             {COLOR_MODE_LABELS[mode]}
           </DropdownItemRadio>
         ))}
       </DropdownItemRadioGroup>
+      {(helpHref || onSignOut) && <DropdownSeparator />}
+      {helpHref && (
+        <DropdownLinkItem href={helpHref} isExternal elemBefore={<QuestionCircleIcon label="" />}>
+          {helpLabel}
+        </DropdownLinkItem>
+      )}
+      {onSignOut && (
+        <DropdownItem onClick={onSignOut} elemBefore={<SignOutIcon label="" />}>
+          Sair
+        </DropdownItem>
+      )}
     </DropdownMenu>
   );
 }

@@ -185,7 +185,7 @@
   }
 }
 
-/* End: notifications, help, settings, theme and profile. */
+/* End: notifications and settings (when the system has them), then the profile menu. */
 .ui-topnav__end {
   display: flex;
   min-width: 0;
@@ -209,11 +209,17 @@
   white-space: nowrap;
   pointer-events: none;
 }
+.ui-topnav__secondary {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-4);
+}
 .ui-topnav__more {
   display: none;
+  order: -1;
 }
 @media (max-width: 767.98px) {
-  .ui-topnav__end > .ui-topnav__actions {
+  .ui-topnav__end .ui-topnav__secondary {
     display: none;
   }
   .ui-topnav__more {
@@ -329,4 +335,26 @@
 .ui-skip-links__link:focus-visible {
   outline: var(--ui-border-width-focus) solid var(--ui-border-focused);
   outline-offset: var(--ui-space-2);
+}
+
+/* Profile menu: who is signed in, at the top of the avatar's menu. */
+.ui-profile-menu__person {
+  display: flex;
+  min-inline-size: 224px;
+  align-items: center;
+  column-gap: var(--ui-space-12);
+}
+.ui-profile-menu__identity {
+  display: flex;
+  min-inline-size: 0;
+  flex-direction: column;
+}
+.ui-profile-menu__name {
+  color: var(--ui-text);
+  font: var(--ui-font-body);
+  font-weight: var(--ui-font-weight-semibold);
+}
+.ui-profile-menu__email {
+  color: var(--ui-text-muted);
+  font: var(--ui-font-body-s);
 }

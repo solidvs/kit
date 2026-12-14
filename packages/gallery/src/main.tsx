@@ -19,6 +19,8 @@ import {
   ProjectsMenuItem,
   SideNavMenu,
   Stack,
+  STATUS_STAGES,
+  StatusBadge,
   Text,
   token,
   type BoardColumnData,
@@ -27,6 +29,10 @@ import {
 } from '@solidvs/ui';
 import { useState, type ComponentType, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
+
+import { FORM_SECTIONS, RecordDemo } from './sections-forms';
+import { MORE_SECTIONS } from './sections-more';
+import { PAGE_SECTIONS } from './sections-page';
 
 /*
  * The gallery renders every export of the UI package with fixed data, one section per URL
@@ -88,9 +94,16 @@ function Shell({ children, sideNav }: { children: ReactNode; sideNav?: ReactNode
       systemName="Portal de exemplo"
       systemIcon={{ glyph: 'clasp', color: 'green' }}
       userName="Ana Souza"
+      userEmail="ana.souza@exemplo.com.br"
       notificationCount={3}
+      onNotifications={noop}
       onCreate={noop}
+      onSearch={noop}
+      onAppSwitch={noop}
+      onSignOut={noop}
+      helpHref="#ajuda"
       showSettings
+      onSettings={noop}
       sideNav={
         sideNav ?? <>
           <SideNavMenu
@@ -276,6 +289,15 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 }
 
 // Deprecated aliases (same glyph as their new name) are left out so each glyph shows once.
+const STAGE_LABELS = {
+  todo: 'A fazer',
+  started: 'Iniciado',
+  inprogress: 'Em andamento',
+  review: 'Em revisão',
+  done: 'Concluído',
+  canceled: 'Cancelado',
+} as const;
+
 const DEPRECATED_ICONS = new Set(['ProjectIcon', 'RepositoryIcon']);
 const ICONS = Object.entries(UI)
   .filter(([name]) => name.endsWith('Icon') && !DEPRECATED_ICONS.has(name))
@@ -284,6 +306,27 @@ const ICONS = Object.entries(UI)
 const SECTIONS: Record<string, () => ReactNode> = {
   area: () => <AreaDemo />,
   'area-modal': () => <AreaDemo withModal />,
+  record: () => (
+    <Shell>
+      <RecordDemo />
+    </Shell>
+  ),
+  'shell-minimal': () => (
+    <AppShell
+      systemName="Portal de exemplo"
+      systemIcon={{ glyph: 'clasp', color: 'green' }}
+      userName="Ana Souza"
+      onSignOut={noop}
+      sideNav={<SideNavMenu selectedId="home" sections={[{ id: 'main', items: [{ id: 'home', label: 'Início', href: '#home', icon: UI.HomeIcon }] }]} />}
+    >
+      <Box padding="space.24">
+        <Text color="text.muted">Sistema sem pesquisa, notificações, ajuda nem configurações: a barra de cima mostra só o que funciona.</Text>
+      </Box>
+    </AppShell>
+  ),
+  ...FORM_SECTIONS,
+  ...MORE_SECTIONS,
+  ...PAGE_SECTIONS,
   shell: () => (
     <Shell>
       <ProjectDemo />
@@ -385,6 +428,29 @@ const SECTIONS: Record<string, () => ReactNode> = {
           <Lozenge maxWidth={80}>Texto longo demais para caber</Lozenge>
         </Row>
       ))}
+    </Grid>
+  ),
+  'status-badges': () => (
+    <Grid>
+      {(['default', 'compact'] as const).map((spacing) => (
+        <Row key={spacing} label={spacing === 'default' ? 'StatusBadge' : 'StatusBadge compact'}>
+          {STATUS_STAGES.map((stage) => (
+            <StatusBadge key={stage} stage={stage} spacing={spacing}>
+              {STAGE_LABELS[stage]}
+            </StatusBadge>
+          ))}
+        </Row>
+      ))}
+      <Row label="StatusBadge icon only">
+        {STATUS_STAGES.map((stage) => (
+          <StatusBadge key={stage} stage={stage} isIconOnly>
+            {STAGE_LABELS[stage]}
+          </StatusBadge>
+        ))}
+        <StatusBadge stage="inprogress" maxWidth={110}>
+          Aguardando aprovação do comprador
+        </StatusBadge>
+      </Row>
     </Grid>
   ),
   avatars: () => (
@@ -550,6 +616,6 @@ function Index() {
 const render = SECTIONS[section] ?? Index;
 const container = document.getElementById('root');
 if (!container) throw new Error('Root element not found');
-createRoot(container).render(<PlatformProvider defaultColorMode={mode}>{render()}</PlatformProvider>);
+createRoot(container).render(<PlatformProvider defaultColorMode={mode} colorModeStorageKey={null}>{render()}</PlatformProvider>);
 // Exposed for the capture script: the list of sections, so it never drifts from this file.
 (window as unknown as { __sections: string[] }).__sections = Object.keys(SECTIONS);

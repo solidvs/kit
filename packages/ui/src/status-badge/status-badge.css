@@ -1,0 +1,43 @@
+.ui-status-badge {
+  display: inline-flex;
+  box-sizing: border-box;
+  max-width: min(var(--ui-status-badge-max-width, 200px), 100%);
+  block-size: 24px;
+  padding-inline: var(--ui-space-4) var(--ui-space-8);
+  align-items: center;
+  column-gap: var(--ui-space-4);
+  overflow: hidden;
+  border-radius: var(--ui-radius-4);
+  vertical-align: middle;
+}
+
+.ui-status-badge[data-spacing='compact'] {
+  block-size: 20px;
+  padding-inline: var(--ui-space-4) var(--ui-space-6);
+}
+
+.ui-status-badge__text {
+  min-width: 0;
+  overflow: hidden;
+  font: var(--ui-font-body-s);
+  font-weight: var(--ui-font-weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Icon only: no background, the icon in the stage color. */
+.ui-status-badge--icon-only,
+.ui-status-badge--icon-only[data-spacing='compact'] {
+  block-size: auto;
+  padding: 0;
+  overflow: visible;
+  background: none;
+}
+
+.ui-status-badge--todo { background-color: var(--ui-bg-stage-todo); color: var(--ui-text-stage-todo); }
+.ui-status-badge--started { background-color: var(--ui-bg-stage-started); color: var(--ui-text-stage-started); }
+.ui-status-badge--inprogress { background-color: var(--ui-bg-stage-inprogress); color: var(--ui-text-stage-inprogress); }
+.ui-status-badge--review { background-color: var(--ui-bg-stage-review); color: var(--ui-text-stage-review); }
+.ui-status-badge--done { background-color: var(--ui-bg-stage-done); color: var(--ui-text-stage-done); }
+.ui-status-badge--canceled { background-color: var(--ui-bg-stage-canceled); color: var(--ui-text-stage-canceled); }
+

@@ -1,0 +1,68 @@
+/* Label above, control, message below; every field of a row starts at the same line. */
+.ui-field {
+  display: flex;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.ui-field__label {
+  display: block;
+  margin-block-end: var(--ui-space-4);
+  color: var(--ui-text-muted);
+  font: var(--ui-font-body-s);
+  font-weight: var(--ui-font-weight-semibold);
+}
+
+.ui-field__required {
+  color: var(--ui-text-danger);
+}
+
+.ui-field__control {
+  display: flex;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+.ui-field__control > * {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.ui-field--xsmall .ui-field__control {
+  max-inline-size: 80px;
+}
+.ui-field--small .ui-field__control {
+  max-inline-size: 176px;
+}
+.ui-field--medium .ui-field__control {
+  max-inline-size: 256px;
+}
+.ui-field--large .ui-field__control {
+  max-inline-size: 352px;
+}
+.ui-field--xlarge .ui-field__control {
+  max-inline-size: 496px;
+}
+
+.ui-field__message {
+  font: var(--ui-font-body-s);
+}
+.ui-field__message:not(:empty) {
+  margin-block-start: var(--ui-space-4);
+}
+
+.ui-field__helper {
+  color: var(--ui-text-muted);
+}
+
+.ui-field__error {
+  display: inline-flex;
+  align-items: flex-start;
+  column-gap: var(--ui-space-4);
+  color: var(--ui-text-danger);
+}
+.ui-field__error > .ui-icon {
+  margin-block-start: 1px;
+}

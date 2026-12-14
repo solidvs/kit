@@ -1,0 +1,164 @@
+/*
+ * The page header (Jira pattern): fixed at the top of the content area, background of the page, a
+ * line across the whole area under the title (or under the tabs), then the filter bar. The header
+ * spans the content area; its inner box keeps the page's width and gutter.
+ */
+.ui-page-header {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  display: flex;
+  box-sizing: border-box;
+  inline-size: 100%;
+  flex-direction: column;
+  background-color: var(--ui-surface);
+}
+
+/* Marks where the header starts, to tell when the content has scrolled under it. */
+.ui-page-header__sentinel {
+  block-size: 0;
+}
+
+.ui-page-header__inner {
+  display: flex;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: var(--ui-page-max, none);
+  flex-direction: column;
+  margin-inline: auto;
+  padding-inline: var(--ui-page-gutter, 0px);
+}
+
+.ui-page-header__main {
+  padding-block: var(--ui-page-gutter-top, var(--ui-space-24)) var(--ui-space-24);
+  border-block-end: var(--ui-border-width) solid var(--ui-border);
+}
+/* The tabs sit on the header's line: their selected underline touches it. */
+.ui-page-header--tabs .ui-page-header__main {
+  padding-block-end: 0;
+}
+
+/* Always one row tall, so a title without breadcrumbs (a root page) does not move up. */
+.ui-page-header__breadcrumbs {
+  display: flex;
+  min-block-size: 24px;
+  align-items: center;
+}
+.ui-page-header__breadcrumbs .ui-breadcrumbs__list,
+.ui-page-header__breadcrumbs .ui-breadcrumbs__separator {
+  color: var(--ui-text-muted);
+}
+
+.ui-page-header__title-row {
+  display: flex;
+  min-block-size: 32px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-8) var(--ui-space-16);
+  margin-block-start: var(--ui-space-4);
+}
+
+.ui-page-header__title {
+  display: flex;
+  min-inline-size: 0;
+  align-items: center;
+  column-gap: var(--ui-space-12);
+}
+
+.ui-page-header__title-after {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+/* The actions wrap onto more lines instead of running off the page. */
+.ui-page-header__actions {
+  max-inline-size: 100%;
+  display: flex;
+  min-inline-size: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ui-space-8);
+}
+
+/* One level of tabs, on the header's line: they scroll sideways when they do not fit, never cut
+   (area-page.css), and the header's line is their base line. */
+.ui-page-header__tabs {
+  margin-block-start: var(--ui-space-8);
+}
+.ui-page-header__tabs .ui-tabs__list {
+  background: none;
+}
+
+.ui-page-header__bottom-bar {
+  padding-block: var(--ui-space-24) var(--ui-space-16);
+}
+/* Once the content scrolls under it, a line closes the header below the filter bar too. */
+.ui-page-header[data-stuck] .ui-page-header__bottom-bar {
+  box-shadow: 0 var(--ui-border-width) 0 var(--ui-border);
+}
+
+/* The page: header across the content area, the content below it with the page's width. */
+.ui-page {
+  --ui-page-gutter: var(--ui-space-32);
+  --ui-page-max: none;
+  display: flex;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 100%;
+  flex-direction: column;
+}
+.ui-page--narrow {
+  --ui-page-max: 864px;
+}
+.ui-page--wide {
+  --ui-page-max: 1296px;
+}
+
+.ui-page__body {
+  display: flex;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: var(--ui-page-max);
+  flex-direction: column;
+  row-gap: var(--ui-space-24);
+  margin-inline: auto;
+  padding: var(--ui-space-24) var(--ui-page-gutter) var(--ui-space-40);
+}
+/* The filter bar already leaves room under itself. */
+.ui-page:has(> .ui-page-header .ui-page-header__bottom-bar) > .ui-page__body {
+  padding-block-start: var(--ui-space-8);
+}
+
+/*
+ * On a phone the header scrolls with the page: fixed, a header with wrapped actions, tabs and
+ * filters would take a third of the screen.
+ */
+@media (max-width: 640px) {
+  .ui-page {
+    --ui-page-gutter: var(--ui-space-16);
+    --ui-page-gutter-top: var(--ui-space-16);
+  }
+  .ui-page-header {
+    position: static;
+  }
+  /* On their own line under the title, the actions start at the left. */
+  .ui-page-header__actions {
+    justify-content: flex-start;
+  }
+  .ui-page-header__main {
+    padding-block-end: var(--ui-space-16);
+  }
+  .ui-page-header--tabs .ui-page-header__main {
+    padding-block-end: 0;
+  }
+  .ui-page-header__bottom-bar {
+    padding-block: var(--ui-space-16) var(--ui-space-8);
+  }
+  .ui-page__body {
+    padding-block: var(--ui-space-16) var(--ui-space-24);
+  }
+}

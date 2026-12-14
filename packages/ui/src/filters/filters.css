@@ -1,0 +1,213 @@
+/* Filter bar (Jira pattern): one row of 32 px controls that wraps when narrow. */
+.ui-filter-bar {
+  display: flex;
+  min-inline-size: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ui-space-8);
+}
+
+.ui-filter-bar__item {
+  display: flex;
+  min-inline-size: 0;
+}
+
+.ui-filter-bar__divider {
+  align-self: center;
+  inline-size: var(--ui-border-width);
+  block-size: 24px;
+  background-color: var(--ui-border);
+}
+
+/* Search: compact field, magnifier inside at the end. */
+.ui-search-field {
+  display: flex;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.ui-search-field--small {
+  inline-size: 176px;
+}
+.ui-search-field--medium {
+  inline-size: 256px;
+}
+.ui-search-field--large {
+  inline-size: 352px;
+}
+.ui-search-field__icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  padding-inline-end: var(--ui-space-8);
+  color: var(--ui-icon-muted, var(--ui-text-muted));
+  pointer-events: none;
+}
+
+/* The filter button keeps its value on one line; a long one is cut with an ellipsis. */
+.ui-filter-button {
+  max-inline-size: 320px;
+}
+
+.ui-filter-popover__positioner {
+  /* Above a modal dialog (510) and below the menus and calendars opened from it (520). */
+  z-index: 515;
+}
+
+.ui-filter-popover {
+  box-sizing: border-box;
+  min-inline-size: 240px;
+  max-inline-size: min(400px, calc(100vw - 16px));
+  max-block-size: var(--available-height);
+  overflow: auto;
+  padding: var(--ui-space-16);
+  border-radius: var(--ui-radius-8);
+  background-color: var(--ui-surface-overlay);
+  box-shadow: var(--ui-shadow-overlay);
+  color: var(--ui-text);
+  font: var(--ui-font-body);
+  outline: none;
+  transform-origin: var(--transform-origin);
+  transition: opacity var(--ui-duration-150) var(--ui-easing-out);
+}
+.ui-filter-popover[data-starting-style],
+.ui-filter-popover[data-ending-style] {
+  opacity: 0;
+}
+
+/* The button already names the filter: the group title stays for screen readers only. */
+.ui-filter-popover .ui-checkbox-group__legend {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+.ui-filter-popover .ui-checkbox-group__items {
+  margin-block-start: 0;
+}
+
+.ui-filter-popover__search {
+  display: flex;
+  margin-block-end: var(--ui-space-12);
+}
+
+.ui-filter-popover__list {
+  max-block-size: 320px;
+  overflow: auto;
+}
+
+.ui-filter-popover__empty {
+  margin: var(--ui-space-8) 0 0;
+  color: var(--ui-text-muted);
+}
+
+.ui-filter-popover__form,
+.ui-filter-popover__fields {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--ui-space-16);
+}
+
+.ui-filter-popover__period {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ui-space-16);
+}
+
+.ui-filter-popover__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--ui-space-8);
+  margin-block-start: var(--ui-space-16);
+}
+.ui-filter-popover__form .ui-filter-popover__footer {
+  margin-block-start: 0;
+}
+
+/* Segmented control: one bordered group, the selected option with its own border in the selected color. */
+.ui-segmented {
+  position: relative;
+  display: inline-flex;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  flex-shrink: 0;
+  block-size: 32px;
+  border: var(--ui-border-width) solid var(--ui-border);
+  border-radius: var(--ui-radius-6);
+}
+
+.ui-segmented__option {
+  position: relative;
+  display: inline-flex;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  align-items: center;
+  column-gap: var(--ui-space-8);
+  margin: calc(-1 * var(--ui-border-width));
+  padding: 0 var(--ui-space-12);
+  border: var(--ui-border-width) solid transparent;
+  border-radius: var(--ui-radius-6);
+  background-color: transparent;
+  color: var(--ui-text);
+  font: var(--ui-font-body);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--ui-duration-150) var(--ui-easing-out),
+    border-color var(--ui-duration-150) var(--ui-easing-out);
+}
+.ui-segmented__option:hover {
+  background-color: var(--ui-bg-neutral-quiet-hover);
+}
+.ui-segmented__option:active {
+  background-color: var(--ui-bg-neutral-quiet-active);
+}
+.ui-segmented__option[data-selected] {
+  z-index: 1;
+  border-color: var(--ui-border-selected);
+  background-color: var(--ui-bg-selected);
+  color: var(--ui-text-selected);
+}
+.ui-segmented__option[data-selected]:hover {
+  background-color: var(--ui-bg-selected-hover);
+}
+.ui-segmented__option:focus-visible {
+  z-index: 2;
+  outline: var(--ui-border-width-focus) solid var(--ui-border-focused);
+  outline-offset: var(--ui-space-2);
+}
+.ui-segmented__option:disabled {
+  color: var(--ui-text-disabled);
+  cursor: not-allowed;
+}
+.ui-segmented__option:disabled:hover {
+  background-color: transparent;
+}
+
+.ui-segmented__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ui-segmented__icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+/* On a phone the search takes the whole row and the filters wrap under it; a view switch with icons
+   shows the icons only (the label stays its accessible name). */
+@media (max-width: 640px) {
+  .ui-filter-bar > .ui-search-field {
+    inline-size: 100%;
+  }
+  .ui-segmented__option:has(.ui-segmented__icon) .ui-segmented__label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}

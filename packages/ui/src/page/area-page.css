@@ -38,8 +38,12 @@
 
 .ui-area-page__actions {
   display: flex;
-  flex-shrink: 0;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  flex-shrink: 1;
+  flex-wrap: wrap;
   align-items: center;
+  row-gap: var(--ui-space-8);
   column-gap: var(--ui-space-8);
 }
 
@@ -81,4 +85,34 @@
     flex-wrap: wrap;
     row-gap: var(--ui-space-8);
   }
+}
+
+/*
+ * Route tabs never cut a name. When they do not fit (a phone, many tabs) the row scrolls sideways,
+ * without a drawn bar; the base line is painted on the row's box, so it stays under the visible width.
+ */
+.ui-page-header__tabs .ui-tabs__list,
+.ui-area-page__tabs .ui-tabs__list {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  background: linear-gradient(var(--ui-border), var(--ui-border)) no-repeat right bottom / calc(100% - var(--ui-space-8)) var(--ui-border-width);
+}
+.ui-page-header__tabs .ui-tabs__list::-webkit-scrollbar,
+.ui-area-page__tabs .ui-tabs__list::-webkit-scrollbar {
+  display: none;
+}
+.ui-page-header__tabs .ui-tabs__list::before,
+.ui-area-page__tabs .ui-tabs__list::before {
+  content: none;
+}
+.ui-page-header__tabs .ui-tabs__tab,
+.ui-area-page__tabs .ui-tabs__tab {
+  flex-shrink: 0;
+}
+.ui-page-header__tabs .ui-tabs__tab-label,
+.ui-area-page__tabs .ui-tabs__tab-label {
+  overflow: visible;
+  text-overflow: clip;
 }
