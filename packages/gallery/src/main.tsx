@@ -19,6 +19,8 @@ import {
   ProjectsMenuItem,
   SideNavMenu,
   Stack,
+  STATUS_STAGES,
+  StatusBadge,
   Text,
   token,
   type BoardColumnData,
@@ -287,6 +289,15 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 }
 
 // Deprecated aliases (same glyph as their new name) are left out so each glyph shows once.
+const STAGE_LABELS = {
+  todo: 'A fazer',
+  started: 'Iniciado',
+  inprogress: 'Em andamento',
+  review: 'Em revisão',
+  done: 'Concluído',
+  canceled: 'Cancelado',
+} as const;
+
 const DEPRECATED_ICONS = new Set(['ProjectIcon', 'RepositoryIcon']);
 const ICONS = Object.entries(UI)
   .filter(([name]) => name.endsWith('Icon') && !DEPRECATED_ICONS.has(name))
@@ -417,6 +428,29 @@ const SECTIONS: Record<string, () => ReactNode> = {
           <Lozenge maxWidth={80}>Texto longo demais para caber</Lozenge>
         </Row>
       ))}
+    </Grid>
+  ),
+  'status-badges': () => (
+    <Grid>
+      {(['default', 'compact'] as const).map((spacing) => (
+        <Row key={spacing} label={spacing === 'default' ? 'StatusBadge' : 'StatusBadge compact'}>
+          {STATUS_STAGES.map((stage) => (
+            <StatusBadge key={stage} stage={stage} spacing={spacing}>
+              {STAGE_LABELS[stage]}
+            </StatusBadge>
+          ))}
+        </Row>
+      ))}
+      <Row label="StatusBadge icon only">
+        {STATUS_STAGES.map((stage) => (
+          <StatusBadge key={stage} stage={stage} isIconOnly>
+            {STAGE_LABELS[stage]}
+          </StatusBadge>
+        ))}
+        <StatusBadge stage="inprogress" maxWidth={110}>
+          Aguardando aprovação do comprador
+        </StatusBadge>
+      </Row>
     </Grid>
   ),
   avatars: () => (

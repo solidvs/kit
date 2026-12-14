@@ -22,6 +22,7 @@ const SHOTS: Shot[] = [
   { name: 'buttons', section: 'buttons', fullPage: true },
   { name: 'typography', section: 'typography', fullPage: true },
   { name: 'lozenges', section: 'lozenges', fullPage: true },
+  { name: 'status-badges', section: 'status-badges', fullPage: true },
   { name: 'avatars', section: 'avatars', fullPage: true },
   { name: 'layout', section: 'layout', fullPage: true },
   { name: 'icons', section: 'icons', fullPage: true },

@@ -11,6 +11,7 @@ export { Inline, Stack, type InlineProps, type StackProps } from './primitives/F
 export { Heading, Text, type HeadingProps, type TextProps } from './primitives/Text';
 export { Button, IconButton, type ButtonAppearance, type ButtonProps, type IconButtonProps } from './button/Button';
 export { Lozenge, type LozengeProps } from './lozenge/Lozenge';
+export { StatusBadge, STATUS_STAGES, type StatusBadgeProps, type StatusStage } from './status-badge/StatusBadge';
 export { Badge, type BadgeProps } from './badge/Badge';
 export { Avatar, type AvatarProps } from './avatar/Avatar';
 export { AvatarGroup, type AvatarGroupProps } from './avatar/AvatarGroup';
