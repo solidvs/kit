@@ -3,7 +3,7 @@
 Every component reads its field (`Field`) for id, `aria-describedby`, required, invalid and disabled
 state, so a form only writes the label once. Values are strings, as with the browser's controls:
 empty means nothing chosen. All are in the gallery (`packages/gallery`, sections `forms`, `table`,
-`messages`, `record`, `choices`, `confirm-open`, `standalone`, `shell-minimal`, `shell-profile-menu`).
+`messages`, `status-badges`, `record`, `choices`, `confirm-open`, `standalone`, `shell-minimal`, `shell-profile-menu`).
 
 | Component | Props (main) | Replaces in the systems |
 |---|---|---|
@@ -25,7 +25,8 @@ empty means nothing chosen. All are in the gallery (`packages/gallery`, sections
 | `SectionMessage` | `appearance` (`information` · `success` · `warning` · `error` · `discovery`), `title`, children, `actions: {label, href?, onClick?}[]` | `Problems`, `Notice`, colored `Text` |
 | `DynamicTable` | `rows`, `columns: {key,label,render,align?,width?,sortValue?,shouldWrap?}[]`, `rowKey`, `label`, `onRowClick`, `rowLabel`, `emptyView`, `isLoading`, `defaultSort` / `sort` + `onSort`, `rowsPerPage`, `showCount`, `totalCount` | `Table` |
 | `EmptyState` | `header`, `description`, `icon`, `primaryAction`, `secondaryAction`, `width` (`narrow` 304 · `wide` 464), `headingLevel` | "Nenhum …" text |
-| `Spinner`, `LoadingState`, `Skeleton` | `label`, `size` (16 · 24 · 48); `LoadingState` children; `Skeleton` `width`, `height`, `borderRadius` | `Loading` ("Carregando…") |
+| `Spinner`, `LoadingState`, `Skeleton` | `label`, `size` (16 · 24); `LoadingState` children; `Skeleton` `width`, `height`, `borderRadius` | `Loading` ("Carregando…") |
+| `StatusBadge` | `stage` (`todo` · `started` · `inprogress` · `review` · `done` · `canceled`), children (the status text), `spacing` (`default` 24 · `compact` 20), `isIconOnly` (text goes to the tooltip), `maxWidth` (200) | `Lozenge` used for a work status (a stage of a flow); attributes such as active/inactive stay on `Lozenge` |
 | `PageHeader` | `breadcrumbs: {label,href}[]`, `title`, `titleAfter`, `actions`, `bottomBar`, `tabs` + `selectedTabId`, `navigate` | `Page` title row, "Voltar" buttons |
 | `Page` | `header`, `width` (`narrow` · `wide` · `full`) | `Page` of Controls |
 | `DetailLayout` | `aside` (details), children (work) | stacked `Panel`s of a record |

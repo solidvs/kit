@@ -3,10 +3,11 @@
   flex-shrink: 0;
   color: var(--ui-icon-muted);
 }
+/* A full ring (two half rings with smooth vector gradients): solid fading to almost transparent. */
 .ui-spinner > svg {
   inline-size: 100%;
   block-size: 100%;
-  animation: ui-spin 0.86s cubic-bezier(0.4, 0.15, 0.6, 0.85) infinite;
+  animation: ui-spin 0.86s linear infinite;
 }
 
 @keyframes ui-spin {

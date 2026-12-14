@@ -1,8 +1,8 @@
-import type { CSSProperties, ReactNode } from 'react';
+import { useId, type CSSProperties, type ReactNode } from 'react';
 
 import './spinner.css';
 
-const SIZES = { small: 16, medium: 24, large: 48 } as const;
+const SIZES = { small: 16, medium: 24, large: 24 } as const;
 
 export type SpinnerProps = {
   /** What is happening, for screen readers: "Carregando", "Gravando". */
@@ -14,10 +14,22 @@ export type SpinnerProps = {
 /** Shows that something is on its way. Use one at a time, where the content will appear. */
 export function Spinner({ label = 'Carregando', size = 'medium', testId }: SpinnerProps) {
   const px = SIZES[size];
+  const id = `ui-spinner-${useId().replace(/:/g, '')}`;
   return (
     <span className="ui-spinner" role="status" aria-label={label} style={{ inlineSize: px, blockSize: px }} data-testid={testId}>
-      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-        <circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeDasharray="33 11" />
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id={`${id}-a`} gradientUnits="userSpaceOnUse" x1="0" y1="1.25" x2="0" y2="22.75">
+            <stop offset="0" stopColor="currentColor" stopOpacity="0.06" />
+            <stop offset="1" stopColor="currentColor" stopOpacity="0.53" />
+          </linearGradient>
+          <linearGradient id={`${id}-b`} gradientUnits="userSpaceOnUse" x1="0" y1="22.75" x2="0" y2="1.25">
+            <stop offset="0" stopColor="currentColor" stopOpacity="0.53" />
+            <stop offset="1" stopColor="currentColor" stopOpacity="1" />
+          </linearGradient>
+        </defs>
+        <path d="M12 1.25A10.75 10.75 0 0 1 12 22.75" fill="none" stroke={`url(#${id}-a)`} strokeWidth="2.5" />
+        <path d="M12 22.75A10.75 10.75 0 0 1 12 1.25" fill="none" stroke={`url(#${id}-b)`} strokeWidth="2.5" />
       </svg>
     </span>
   );
