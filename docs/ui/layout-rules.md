@@ -14,12 +14,17 @@ rule needs a reason in its pull request.
 - **Views of one subject are tabs** (`PageHeader.tabs`, `AreaPage.tabs`), each a route.
 - **The same header on every screen** (Jira pattern), top to bottom: breadcrumbs (14 px,
   `text.muted`, no icon), the `h1`, the item's tabs, a 1 px line across the whole content area, then
-  the page's `FilterBar` (`bottomBar`). A root page (Início) has no breadcrumbs and its title stays at
-  the same height as every other title.
+  the page's `FilterBar` (`bottomBar`). The root page of an item (Início, Notas, Cadastros,
+  Administração) passes no breadcrumbs: `PageHeader` shows the system's name there ("Transportes",
+  "Suprimentos", "Identity"), linking to Início, so the top is the same on every screen. The name is
+  the `systemName` the portal gives `AppShell`; never write it again in the page.
 - **The header is fixed**: inside `Page` it stays at the top of the content area while only the
-  content scrolls, and a `DynamicTable`'s header sticks right under it. Once the content scrolls
-  under the header, a line closes it below the filter bar too. On a phone (640 px or less) header and
-  table header scroll with the page, so the content keeps the screen.
+  content scrolls, and a `DynamicTable`'s header sticks right under it, also when the table is wider
+  than the page and scrolls sideways (the header follows both scrolls; no column is hidden for it).
+  Once the content scrolls under the header, a line closes it below the filter bar too.
+- **On a phone (640 px or less) nothing is fixed**: neither the page header nor the table header;
+  both scroll with the page, so the content keeps the screen. The actions wrap and the tabs scroll
+  sideways.
 - **Page actions, in this order**, at the end of the title row: plain buttons ("Minhas notas"), menu
   buttons with a chevron ("Classificar por"), the view switch (`SegmentedControl`), the primary
   action if the page has one, and `MoreActions` ("…", "Mais ações") always last, holding the less

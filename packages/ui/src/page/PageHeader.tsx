@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Breadcrumbs, BreadcrumbsItem } from '../breadcrumbs/Breadcrumbs';
 import { Heading } from '../primitives/Text';
 import { linkHandler, type Navigate } from '../shell/navigate';
+import { useSystem } from '../shell/system';
 import type { AreaBreadcrumb, AreaTab } from './AreaPage';
 import { useSelectedTabInView } from './route-tabs';
 import '../tabs/tabs.css';
@@ -12,7 +13,8 @@ import './page-header.css';
 export type PageHeaderProps = {
   /**
    * Path above the title, from the list down; the page itself is the title, not a crumb. A root page
-   * (Início) has none, and its title stays where every other title is.
+   * (Início, Notas, Cadastros...) passes none and shows the system's name, as given to `AppShell`,
+   * so the top of every page looks the same.
    */
   breadcrumbs?: AreaBreadcrumb[];
   title: ReactNode;
@@ -78,6 +80,8 @@ export function PageHeader({ breadcrumbs, title, titleAfter, actions, bottomBar,
   const { headerRef, sentinelRef, isStuck } = useStickyHeader();
   const tabsRef = useSelectedTabInView(selectedTabId);
   const hasTabs = tabs !== undefined && tabs.length > 0;
+  const system = useSystem();
+  const crumbs = breadcrumbs && breadcrumbs.length > 0 ? breadcrumbs : system ? [{ label: system.name, href: system.homeHref }] : [];
   return (
     <>
       <div ref={sentinelRef} className="ui-page-header__sentinel" aria-hidden="true" />
@@ -90,9 +94,9 @@ export function PageHeader({ breadcrumbs, title, titleAfter, actions, bottomBar,
         <div className="ui-page-header__main">
           <div className="ui-page-header__inner">
             <div className="ui-page-header__breadcrumbs">
-              {breadcrumbs && breadcrumbs.length > 0 && (
+              {crumbs.length > 0 && (
                 <Breadcrumbs>
-                  {breadcrumbs.map((crumb) => {
+                  {crumbs.map((crumb) => {
                     const onClick = linkHandler(crumb.href, navigate);
                     return <BreadcrumbsItem key={crumb.href} text={crumb.label} href={crumb.href} {...(onClick ? { onClick } : {})} />;
                   })}

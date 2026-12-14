@@ -169,16 +169,19 @@
   padding-block: var(--ui-space-2);
 }
 
-/* Inside a box that scrolls sideways the header cannot follow the page; on a phone the page header
-   scrolls away, and so does the table header. The offset goes with it: a relative cell would be
-   pushed down by it. */
+/* Inside a box that scrolls sideways a sticky cell would stick to the box, not to the page: the cells
+   are moved down instead, as far as DynamicTable measures (useFollowingHeader). A relative cell would
+   also be pushed down by the sticky offset, so that goes. */
 .ui-dynamic-table__scroll--overflow .ui-dynamic-table__head {
   position: relative;
   top: auto;
+  transform: translateY(var(--ui-dynamic-table-head-shift, 0px));
 }
+/* On a phone the page header scrolls away, and so does the table header. */
 @media (max-width: 640px) {
   .ui-dynamic-table__head {
     position: relative;
     top: auto;
+    transform: none;
   }
 }

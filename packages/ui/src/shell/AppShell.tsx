@@ -3,6 +3,7 @@ import {
   useCallback,
   useEffect,
   useId,
+  useMemo,
   useRef,
   useState,
   useSyncExternalStore,
@@ -38,6 +39,7 @@ import {
 import { ProjectMark } from '../project-mark/ProjectMark';
 import { useColorMode, type ColorMode } from '../theme/PlatformProvider';
 import { Tooltip, TooltipGroup } from '../tooltip/Tooltip';
+import { SystemContext } from './system';
 import './app-shell.css';
 
 export type AppShellProps = {
@@ -214,102 +216,106 @@ export function AppShell({
   );
   const hasSecondary = Boolean(onNotifications) || (showSettings && Boolean(onSettings));
 
+  const system = useMemo(() => ({ name: systemName, homeHref }), [systemName, homeHref]);
+
   return (
-    <TooltipGroup>
-      <SkipLinks
-        links={[
-          { id: ids.top, label: 'Top Bar' },
-          ...(sideNavVisible ? [{ id: ids.side, label: 'Barra lateral' }] : []),
-          { id: ids.main, label: 'Main Content' },
-        ]}
-      />
-      <div
-        className="ui-shell"
-        data-layout={isWide ? 'wide' : 'narrow'}
-        data-side-nav={sideNavVisible ? 'expanded' : 'collapsed'}
-      >
-        <header id={ids.top} className="ui-topnav" tabIndex={-1}>
-          <div className="ui-topnav__start">
-            <Tooltip content={toggleLabel} shortcut={['Ctrl', '[']}>
-              <IconButton
-                ref={toggleRef}
-                icon={sideNavVisible ? SidebarCollapseIcon : SidebarExpandIcon}
-                label={toggleLabel}
-                appearance="subtle"
-                aria-expanded={sideNavVisible}
-                aria-controls={ids.side}
-                onClick={toggle}
-              />
-            </Tooltip>
-            {onAppSwitch && (
-              <Tooltip content="Trocar de aplicação">
-                <IconButton icon={AppSwitcherIcon} label="Trocar de aplicação" appearance="subtle" onClick={onAppSwitch} />
+    <SystemContext.Provider value={system}>
+      <TooltipGroup>
+        <SkipLinks
+          links={[
+            { id: ids.top, label: 'Top Bar' },
+            ...(sideNavVisible ? [{ id: ids.side, label: 'Barra lateral' }] : []),
+            { id: ids.main, label: 'Main Content' },
+          ]}
+        />
+        <div
+          className="ui-shell"
+          data-layout={isWide ? 'wide' : 'narrow'}
+          data-side-nav={sideNavVisible ? 'expanded' : 'collapsed'}
+        >
+          <header id={ids.top} className="ui-topnav" tabIndex={-1}>
+            <div className="ui-topnav__start">
+              <Tooltip content={toggleLabel} shortcut={['Ctrl', '[']}>
+                <IconButton
+                  ref={toggleRef}
+                  icon={sideNavVisible ? SidebarCollapseIcon : SidebarExpandIcon}
+                  label={toggleLabel}
+                  appearance="subtle"
+                  aria-expanded={sideNavVisible}
+                  aria-controls={ids.side}
+                  onClick={toggle}
+                />
               </Tooltip>
-            )}
-            <a className="ui-topnav__logo" href={homeHref} aria-label={`${systemName} — início`}>
-              <span className="ui-topnav__logo-inner">
-                <span className="ui-topnav__logo-full">
-                  <ProjectMark icon={systemIcon} size="small" />
-                  <span className="ui-topnav__system-name">{systemName}</span>
-                </span>
-                <span className="ui-topnav__logo-icon">
-                  <ProjectMark icon={systemIcon} size="small" />
-                </span>
-              </span>
-            </a>
-          </div>
-          <div className={`ui-topnav__middle${onCreate ? ' ui-topnav__middle--create' : ''}`}>
-            {onSearch && (
-              <>
-                <SearchField onClick={onSearch} />
-                <span className="ui-topnav__search-compact">
-                  <Tooltip content="Pesquisar">
-                    <IconButton icon={SearchIcon} label="Pesquisar" appearance="subtle" onClick={onSearch} />
-                  </Tooltip>
-                </span>
-              </>
-            )}
-            {onCreate && (
-              <Button appearance="primary" iconBefore={AddIcon} onClick={onCreate}>
-                Criar
-              </Button>
-            )}
-          </div>
-          <nav className="ui-topnav__end" aria-label="Ações">
-            <div role="list" className="ui-topnav__actions">
-              {hasSecondary && (
-                <div role="presentation" className="ui-topnav__secondary">
-                  {secondaryItems}
-                </div>
+              {onAppSwitch && (
+                <Tooltip content="Trocar de aplicação">
+                  <IconButton icon={AppSwitcherIcon} label="Trocar de aplicação" appearance="subtle" onClick={onAppSwitch} />
+                </Tooltip>
               )}
-              <div role="listitem" className="ui-topnav__action">
-                <ProfileMenu userName={userName} {...(userEmail ? { userEmail } : {})} {...(helpHref ? { helpHref, helpLabel } : {})} {...(onSignOut ? { onSignOut } : {})} />
-              </div>
+              <a className="ui-topnav__logo" href={homeHref} aria-label={`${systemName} — início`}>
+                <span className="ui-topnav__logo-inner">
+                  <span className="ui-topnav__logo-full">
+                    <ProjectMark icon={systemIcon} size="small" />
+                    <span className="ui-topnav__system-name">{systemName}</span>
+                  </span>
+                  <span className="ui-topnav__logo-icon">
+                    <ProjectMark icon={systemIcon} size="small" />
+                  </span>
+                </span>
+              </a>
             </div>
-            {hasSecondary && (
-              <MoreActions>
-                <div role="list" className="ui-topnav__actions">
-                  {secondaryItems}
+            <div className={`ui-topnav__middle${onCreate ? ' ui-topnav__middle--create' : ''}`}>
+              {onSearch && (
+                <>
+                  <SearchField onClick={onSearch} />
+                  <span className="ui-topnav__search-compact">
+                    <Tooltip content="Pesquisar">
+                      <IconButton icon={SearchIcon} label="Pesquisar" appearance="subtle" onClick={onSearch} />
+                    </Tooltip>
+                  </span>
+                </>
+              )}
+              {onCreate && (
+                <Button appearance="primary" iconBefore={AddIcon} onClick={onCreate}>
+                  Criar
+                </Button>
+              )}
+            </div>
+            <nav className="ui-topnav__end" aria-label="Ações">
+              <div role="list" className="ui-topnav__actions">
+                {hasSecondary && (
+                  <div role="presentation" className="ui-topnav__secondary">
+                    {secondaryItems}
+                  </div>
+                )}
+                <div role="listitem" className="ui-topnav__action">
+                  <ProfileMenu userName={userName} {...(userEmail ? { userEmail } : {})} {...(helpHref ? { helpHref, helpLabel } : {})} {...(onSignOut ? { onSignOut } : {})} />
                 </div>
-              </MoreActions>
-            )}
-          </nav>
-        </header>
+              </div>
+              {hasSecondary && (
+                <MoreActions>
+                  <div role="list" className="ui-topnav__actions">
+                    {secondaryItems}
+                  </div>
+                </MoreActions>
+              )}
+            </nav>
+          </header>
 
-        <nav id={ids.side} ref={navRef} className="ui-sidenav" aria-label="Barra lateral" tabIndex={-1}>
-          <div className="ui-sidenav__inner">
-            <div className="ui-sidenav__body">
-              <div className="ui-sidenav__content">{sideNav}</div>
+          <nav id={ids.side} ref={navRef} className="ui-sidenav" aria-label="Barra lateral" tabIndex={-1}>
+            <div className="ui-sidenav__inner">
+              <div className="ui-sidenav__body">
+                <div className="ui-sidenav__content">{sideNav}</div>
+              </div>
+              <div className="ui-sidenav__footer">{sideNavFooter}</div>
             </div>
-            <div className="ui-sidenav__footer">{sideNavFooter}</div>
-          </div>
-        </nav>
+          </nav>
 
-        <main id={ids.main} className="ui-shell__main" tabIndex={-1}>
-          {children}
-        </main>
-      </div>
-    </TooltipGroup>
+          <main id={ids.main} className="ui-shell__main" tabIndex={-1}>
+            {children}
+          </main>
+        </div>
+      </TooltipGroup>
+    </SystemContext.Provider>
   );
 }
 

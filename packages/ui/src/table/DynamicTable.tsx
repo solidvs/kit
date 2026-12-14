@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from 'react';
 
 import { Button } from '../button/Button';
 import { createIcon } from '../icons/Icon';
@@ -76,6 +76,60 @@ function useOverflow() {
   return { boxRef, tableRef, overflows };
 }
 
+/** The nearest ancestor that scrolls up and down: the app's main area, or none (the page itself). */
+function verticalScroller(element: HTMLElement): HTMLElement | null {
+  for (let parent = element.parentElement; parent; parent = parent.parentElement) {
+    if (/(auto|scroll|overlay)/.test(getComputedStyle(parent).overflowY)) return parent;
+  }
+  return null;
+}
+
+/**
+ * A table wider than its box scrolls sideways, and a box that scrolls cannot hold a sticky header
+ * against the page. Then the header cells are moved down by hand, as far as the page has scrolled
+ * past them, so they stay under the page header and still scroll sideways with their columns. On a
+ * phone (up to 640 px) the header scrolls away, like the page header.
+ */
+function useFollowingHeader(tableRef: RefObject<HTMLTableElement | null>, isOn: boolean) {
+  useLayoutEffect(() => {
+    const table = tableRef.current;
+    if (!table) return undefined;
+    const setShift = (px: number) => table.style.setProperty('--ui-dynamic-table-head-shift', `${px}px`);
+    if (!isOn) {
+      setShift(0);
+      return undefined;
+    }
+    const scroller = verticalScroller(table.parentElement ?? table);
+    const phone = window.matchMedia('(max-width: 640px)');
+    const update = () => {
+      const head = table.tHead;
+      if (!head || phone.matches) {
+        setShift(0);
+        return;
+      }
+      const offset = parseFloat(getComputedStyle(table).getPropertyValue('--ui-page-header-height')) || 0;
+      const line = (scroller ? scroller.getBoundingClientRect().top : 0) + offset;
+      const box = table.getBoundingClientRect();
+      const room = Math.max(box.height - head.getBoundingClientRect().height, 0);
+      setShift(Math.round(Math.min(Math.max(line - box.top, 0), room)));
+    };
+    const target: HTMLElement | Window = scroller ?? window;
+    target.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    phone.addEventListener('change', update);
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(update);
+    observer?.observe(table);
+    update();
+    return () => {
+      target.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+      phone.removeEventListener('change', update);
+      observer?.disconnect();
+      setShift(0);
+    };
+  }, [tableRef, isOn]);
+}
+
 function compare(a: string | number | null, b: string | number | null): number {
   if (a === b) return 0;
   if (a === null) return 1;
@@ -137,6 +191,7 @@ export function DynamicTable<Row>({
   };
 
   const { boxRef, tableRef, overflows } = useOverflow();
+  useFollowingHeader(tableRef, overflows);
   const isEmpty = rows.length === 0 && !isLoading;
   const count = totalCount ?? rows.length;
 

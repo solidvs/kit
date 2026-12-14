@@ -182,6 +182,15 @@ const SHOTS: Shot[] = [
   },
   { name: 'page-header-filtered', section: 'page-header-filtered' },
   { name: 'page-header-tabs', section: 'page-header-tabs' },
+  { name: 'page-header-wide', section: 'page-header-wide' },
+  {
+    name: 'page-header-wide-scrolled',
+    section: 'page-header-wide',
+    act: async (page) => {
+      await page.locator('main').evaluate((main) => main.scrollTo(0, 500));
+      await page.locator('.ui-dynamic-table__scroll').evaluate((box) => box.scrollTo(240, 0));
+    },
+  },
   { name: 'page-header-root', section: 'page-header-root' },
 ];
 

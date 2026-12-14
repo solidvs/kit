@@ -111,8 +111,25 @@ function Shell({ selectedId, children }: { selectedId: string; children: ReactNo
 type Filters = { busca: string; situacao: string[]; transportadora: string; emissao: FilterPeriod; uf: string; valorDe: string; valorAte: string };
 const NO_FILTERS: Filters = { busca: '', situacao: [], transportadora: '', emissao: { from: '', to: '' }, uf: '', valorDe: '', valorAte: '' };
 
-/** The list of the print: header with actions and view switch, then the filter bar; `applied` starts with filters on. */
-function InvoicesDemo({ applied = false }: { applied?: boolean }) {
+/** Columns of a list wider than the page: the table scrolls sideways, its header still follows the page. */
+const WIDE_COLUMNS: TableColumn<InvoiceRow>[] = [
+  ...COLUMNS.slice(0, 2),
+  { key: 'pedido', label: 'Pedido', render: (row) => String(880000 + row.id * 13) },
+  { key: 'saida', label: 'Saída', render: (row) => row.emissao },
+  { key: 'previsao', label: 'Previsão', render: (row) => `${String(11 + (row.id % 15)).padStart(2, '0')}/12/2026` },
+  ...COLUMNS.slice(2, 5),
+  { key: 'vendedor', label: 'Vendedor', render: (row) => ['Carla Mendes', 'João Pereira', 'Marta Lima'][row.id % 3] },
+  { key: 'volumes', label: 'Volumes', align: 'end', render: (row) => String(1 + (row.id % 9)) },
+  { key: 'peso', label: 'Peso (kg)', align: 'end', render: (row) => String(120 + row.id * 17) },
+  ...COLUMNS.slice(5),
+];
+
+/**
+ * The list of the print: header with actions and view switch, then the filter bar; `applied` starts
+ * with filters on, `isWide` shows more columns than fit. Notas is the root of its item: the breadcrumb
+ * is the system's name.
+ */
+function InvoicesDemo({ applied = false, isWide = false }: { applied?: boolean; isWide?: boolean }) {
   const [view, setView] = useState<'lista' | 'detalhes'>('lista');
   const [order, setOrder] = useState('emissao');
   const [filters, setFilters] = useState<Filters>(
@@ -132,7 +149,6 @@ function InvoicesDemo({ applied = false }: { applied?: boolean }) {
     <Page
       header={
         <PageHeader
-          breadcrumbs={[{ label: 'Operação', href: '#operacao' }]}
           title="Notas"
           actions={
             <>
@@ -222,7 +238,7 @@ function InvoicesDemo({ applied = false }: { applied?: boolean }) {
       <DynamicTable
         label="Notas"
         rows={rows}
-        columns={COLUMNS}
+        columns={isWide ? WIDE_COLUMNS : COLUMNS}
         rowKey={(row) => row.id}
         onRowClick={noop}
         rowLabel={(row) => `Abrir nota ${row.numero}`}
@@ -282,11 +298,11 @@ function CustomersDemo() {
   );
 }
 
-/** A root page: no breadcrumbs, the title where every other title is. */
+/** A root page: its breadcrumb is the system's name, the title where every other title is. */
 function HomeDemo() {
   return (
     <Page header={<PageHeader title="Início" />}>
-      <UI.Text color="text.muted">O título da página raiz fica na mesma altura do título das outras páginas.</UI.Text>
+      <UI.Text color="text.muted">Na página raiz a trilha é o nome do sistema, e o título fica na mesma altura do título das outras páginas.</UI.Text>
     </Page>
   );
 }
@@ -305,6 +321,11 @@ export const PAGE_SECTIONS: Record<string, () => ReactNode> = {
   'page-header-tabs': () => (
     <Shell selectedId="cadastros">
       <CustomersDemo />
+    </Shell>
+  ),
+  'page-header-wide': () => (
+    <Shell selectedId="notas">
+      <InvoicesDemo isWide />
     </Shell>
   ),
   'page-header-root': () => (
