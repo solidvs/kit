@@ -1,7 +1,7 @@
 # Layout rules of the platform UI
 
-Binding for every system built on `@solidvs/ui` (0.9.0 and later). They follow the patterns of the
-Atlassian Design System and Jira, the design the kit already uses for its tokens, shell, board and
+Binding for every system built on `@solidvs/ui` (0.9.0 and later). They follow the Jira pattern,
+the design the kit already uses for its tokens, shell, board and
 project page, restated in our own words; no code or asset of theirs is used. A screen that breaks a
 rule needs a reason in its pull request.
 
